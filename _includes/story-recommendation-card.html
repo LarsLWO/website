@@ -4,7 +4,7 @@
     {% include responsive-image.html story=recommended_story sizes='(max-width: 700px) 160px, 112px' %}
   </a>
   <div class="story-recommendation-copy">
-    <h3><a href="{{ recommended_story.url | relative_url }}">{{ recommended_story.title | escape }}</a></h3>
+    <h3{% if recommended_story.title_lang %} lang="{{ recommended_story.title_lang | escape }}"{% endif %}><a href="{{ recommended_story.url | relative_url }}">{{ recommended_story.title | escape }}</a></h3>
     <p class="story-recommendation-classification">{% include story-classification.html story=recommended_story %}</p>
     <div class="story-dates">{% include story-date.html story=recommended_story %}</div>
     {% if recommended_story.description %}

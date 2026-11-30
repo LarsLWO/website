@@ -34,7 +34,7 @@
       "mainEntity": {"@id": {{ canonical_url | append: '#story' | jsonify }}}{% endif %}
     }{% if page.collection == 'texts' %},
     {
-      "@type": "{% if page.text_type == 'Songtext' or page.text_type == 'Gedicht' %}CreativeWork{% else %}ShortStory{% endif %}",
+      "@type": "{% if page.text_type == 'Songtext' or page.text_type == 'Gedicht' or page.text_type == 'Lyrik' %}CreativeWork{% else %}ShortStory{% endif %}",
       "@id": {{ canonical_url | append: '#story' | jsonify }},
       "url": {{ canonical_url | jsonify }},
       "name": {{ page.title | jsonify }},

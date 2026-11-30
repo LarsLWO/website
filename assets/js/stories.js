@@ -86,7 +86,7 @@
 
     menu.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        closeMenu(menu, false);
+        closeMenu(menu, true);
       });
     });
   });
@@ -165,7 +165,9 @@
     }
 
     function selectFromHash() {
-      const active = tabs.findIndex(function (tab) { return tab.dataset.fragment === window.location.hash; });
+      const active = tabs.findIndex(function (tab) {
+        return tab.dataset.fragment === window.location.hash || tab.hash === window.location.hash;
+      });
       selectTab(Math.max(0, active), false);
     }
 

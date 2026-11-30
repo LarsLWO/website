@@ -79,6 +79,7 @@
 .about-teaser .author-portrait{margin-top:0}
 .background-copy .author-portrait a,.background-copy .author-portrait picture{display:block}
 .background-copy .author-portrait picture{position:relative;overflow:hidden;aspect-ratio:2/3}
+/* Deliberate artistic crop: keep the enlarged portrait aligned to the left. */
 .background-copy .author-portrait img{position:absolute;top:-24%;left:0;width:185%;max-width:none;height:auto}
 @media(max-width:700px){.background-copy .author-portrait{width:120px;margin-right:16px}}
 @media(max-width:480px){.background-copy .author-portrait{float:none;max-width:100%;margin:0 0 18px}}
@@ -737,15 +738,13 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
 @media screen and (700px < width < 1260px) {
   .page-hero {
     background-image:
-      radial-gradient(ellipse at 18% 50%, var(--paper) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 65% at 20% 50%,
+        #f5f1e8b3 0%, #f5f1e88c 35%, #f5f1e84d 65%, transparent 100%),
       linear-gradient(90deg,
-        var(--paper) 0%,
-        #f5f1e8fa 22%,
-        #f5f1e8eb 40%,
-        #f5f1e8c7 54%,
-        #f5f1e885 68%,
-        #f5f1e83b 82%,
-        #f5f1e80d 94%,
+        #f5f1e8bf 0%,
+        #f5f1e8b3 50%,
+        #f5f1e88c 64%,
+        #f5f1e833 82%,
         transparent 100%),
       var(--hero-image);
   }
@@ -763,9 +762,15 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
     flex-direction: column;
     justify-content: center;
     background-image:
-      linear-gradient(180deg, rgb(0 0 0 / 62%), rgb(0 0 0 / 48%) 55%, rgb(0 0 0 / 68%)),
+      linear-gradient(180deg,
+        #f5f1e84d 0%,
+        #f5f1e8bf 20%,
+        #f5f1e8f0 35%,
+        #f5f1e8f0 60%,
+        #f5f1e8a6 78%,
+        #f5f1e847 100%),
       var(--hero-image);
-    color: #fff;
+    color: var(--ink);
   }
 
   /* The opening hero fills the screen below the navigation. */
@@ -778,8 +783,8 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
     padding-block: 40px;
   }
 
-  .page-hero :is(.eyebrow, h1 em, h2 em, .intro) {
-    color: #fff;
+  .page-hero :is(.eyebrow, h1 em, h2 em) {
+    color: var(--accent);
   }
 
   .page-hero .hero :is(h1, h2) {
@@ -800,17 +805,17 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
     place-items: center;
     width: 48px;
     height: 48px;
-    border: 1px solid rgb(255 255 255 / 65%);
+    border: 1px solid var(--control-border);
     border-radius: 50%;
-    background: rgb(0 0 0 / 35%);
-    color: #fff;
+    background: rgb(245 241 232 / 80%);
+    color: var(--ink);
     text-decoration: none;
   }
 
   .page-hero .hero-scroll:is(:hover, :focus-visible) {
-    color: #fff;
-    background: rgb(0 0 0 / 65%);
-    outline-color: #fff;
+    color: var(--accent);
+    background: var(--paper);
+    outline-color: var(--accent);
   }
 
   .page-hero + :is(.stories-intro, .about-body, .about-section) {
