@@ -195,12 +195,14 @@
     padding-top: 36px;
   }
 
+  .image-band { --image-band-ratio: 3 / 1; }
+
   .image-band-image {
     width: 100%;
     height: auto;
-    aspect-ratio: 4.6 / 1;
+    aspect-ratio: var(--image-band-ratio);
     object-fit: cover;
-    object-position: center 53%;
+    object-position: center;
   }
 
   .about-section-visual { margin: 0; }
@@ -217,7 +219,7 @@
 
 @media screen and (max-width: 850px) {
   .about-image-section { padding-top: 28px; }
-  .image-band-image { aspect-ratio: 2.5 / 1; }
+  .image-band { --image-band-ratio: 2 / 1; }
 }
 
 @media print {
@@ -728,20 +730,20 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
       radial-gradient(ellipse at 18% 50%, var(--paper) 0%, transparent 65%),
       linear-gradient(90deg, #f5f1e8b8, #f5f1e88c 45%, transparent 74%),
       var(--hero-image);
-    background-position: right bottom;
+    background-position: right center;
     background-size: cover;
   }
 
   .home-hero {
-    --hero-image: url("../images/optimized/hero-home-lars-wollny.webp");
+    --hero-image: url("../images/optimized/hero/hero-large-home-herbst-lars-wollny.webp");
   }
 
   .stories-hero {
-    --hero-image: url("../images/optimized/hero-geschriebenes-lars-wollny.webp");
+    --hero-image: url("../images/optimized/hero/hero-large-geschriebenes-lars-wollny.webp");
   }
 
   .about-hero {
-    --hero-image: url("../images/optimized/hero-hinter-den-worten-herbst-lars-wollny.webp");
+    --hero-image: url("../images/optimized/hero/hero-large-hinter-den-worten-herbst-lars-wollny.webp");
   }
 
   .page-hero > .hero {
@@ -893,7 +895,7 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
   }
 
   .article-image.parallax-ready { --parallax-range: 60px; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; }
-  .image-band.parallax-ready { --parallax-range: 56px; aspect-ratio: 4.6 / 1; }
+  .image-band.parallax-ready { --parallax-range: 56px; aspect-ratio: var(--image-band-ratio); }
 
   .article-image.parallax-ready > picture,
   .image-band.parallax-ready > img {
@@ -920,10 +922,6 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
   .page-hero.parallax-visible::before,
   .article-image.parallax-visible > picture,
   .image-band.parallax-visible > img { will-change: transform; }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (max-width: 850px) {
-  .image-band.parallax-ready { aspect-ratio: 2.5 / 1; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (max-width: 700px) {

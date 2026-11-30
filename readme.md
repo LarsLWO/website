@@ -258,6 +258,7 @@ Bei einer Veröffentlichung der lokal erzeugten Ausgabe wird der Inhalt von `_si
 - **SEO:** `seo.html` erzeugt Titel, Beschreibungen, Canonical-Links, Open-Graph- und Twitter-Metadaten. `structured-data.html` ergänzt unter anderem Website, Autor, Seite, literarisches Werk und gegebenenfalls Audio als JSON-LD.
 - **Sitemap und Feed:** Eigene Liquid-Vorlagen; der RSS-Feed enthält bis zu 20 Texte, nach Datum absteigend. Die Sitemap berücksichtigt die vorgesehenen Ausschlussfelder und Bildangaben.
 - **Bilder:** Das Artikelbild-Include erwartet bei gesetztem `image_webp_base` WebP-Dateien mit den Endungen `-480.webp`, `-800.webp` und `-1280.webp`. Wichtige Bilder laden priorisiert, weitere verzögert. Die Varianten liegen fertig im Repository; ein automatischer Bildkonverter ist nicht enthalten.
+- **Hero-Bilder und Bildbänder:** Die Motive liegen unter `assets/images/optimized/hero/` als `hero-large-*.webp` mit 1774 × 887 Pixeln (2:1). Home und „Hinter den Worten“ verwenden aktuell die Herbstvarianten; die Auswahl steht in `magazine.css`. Die beiden Bildbänder in `ueber-mich.html` verwenden die `stock`-Motive. Ihre sichtbaren Rahmen haben am Desktop 3:1 und bis 850 Pixel Bildschirmbreite 2:1, mit zusätzlicher Bildfläche für Parallax.
 - **Audio:** MP3-Dateien werden lokal über HTML-Audio ausgeliefert. Karten laden Audio mit `preload="none"`; der Songdialog wird durch ein separates Skript ergänzt.
 
 ## Sicherheit und externe Dienste
