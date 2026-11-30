@@ -7,8 +7,9 @@ description: "Von unerwarteten Begegnungen, eigensinnigen Menschen und kleinen B
 ---
 <section class="page-hero stories-hero">
   <div class="wrap hero"><p class="eyebrow">Geschriebenes</p><h1>Kleine Geschichten.<br><em>Andere Welten.</em></h1><p class="intro">{{ page.description | escape }}</p></div>
+  {% include hero-scroll.html target='geschichten' label='Weiter zur Geschichtenübersicht' %}
 </section>
-<div class="stories-intro">
+<div class="stories-intro" id="geschichten">
   <div class="wrap">
 
     <noscript>

@@ -14,8 +14,9 @@ description: "Was uns verbindet. Was uns zum Lachen bringt. Und was wir lieber n
     <h1>Über den Alltag.<br>Und andere <em>Abgründe.</em></h1>
     <p class="intro">{{ page.description | escape }}</p>
   </div>
+  {% include hero-scroll.html target='texte' label='Weiter zu den Texten' %}
 </section>
-<section class="story-carousel" aria-label="Texte">
+<section class="story-carousel" id="texte" aria-label="Texte">
   <div class="story-carousel-stage">
     <div class="story-carousel-controls" hidden>
       <button type="button" class="story-carousel-arrow" data-carousel-previous aria-label="Vorheriger Text" aria-controls="home-story-grid">

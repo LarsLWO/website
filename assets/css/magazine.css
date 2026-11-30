@@ -487,17 +487,17 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
 }
 @media screen and (max-width:700px) {
   #stories .story-visual{margin-inline:calc((100% - 100cqw) / 2)}
-  .story-carousel-stage{padding-block:0}
+  .story-carousel-stage{padding-block:24px 0}
   .story-carousel-arrow{border:0}
-  .story-carousel .story-card{display:grid;grid-template:"image" auto "type" auto "date" auto / minmax(0,1fr);overflow-wrap:anywhere}
+  .story-carousel .story-card{display:grid;grid-template:"title" auto "image" auto "type" auto "date" auto / minmax(0,1fr);overflow-wrap:anywhere}
   .story-carousel .story-card>:is(p,.story-tags){display:none}
   .story-carousel .story-card>.story-dates{grid-row:date}
-  .story-carousel.is-active .story-carousel-stage{grid-template-rows:[image] auto [type] auto [date] auto [end]}
-  .story-carousel.is-active .story-grid,.story-carousel.is-active .story-card{grid-area:image / 1 / end / 2}
+  .story-carousel.is-active .story-carousel-stage{grid-template-rows:[title] auto [image] auto [type] auto [date] auto [end]}
+  .story-carousel.is-active .story-grid,.story-carousel.is-active .story-card{grid-area:title / 1 / end / 2}
   .story-carousel .story-carousel-controls{grid-area:image / 1 / type / 2}
   .story-carousel .story-card>h2,.story-carousel .story-visual{grid-column:1}
-  .story-carousel.is-active .story-card>h2,.story-carousel .story-card>h2{grid-row:image;align-self:end;z-index:1;margin:0;background:rgb(255 255 255 / 50%);color:#000}
-  .story-carousel .story-card h2 a{display:block;padding:8px 18px}
+  .story-carousel.is-active .story-card>h2,.story-carousel .story-card>h2{grid-row:title;align-self:start;margin:0 18px 20px;color:var(--ink)}
+  .story-carousel .story-card h2 a{display:block}
   .story-carousel .story-card .meta{grid-row:type;margin-block:0;padding-block:6px}
   .story-carousel .story-card-actions{top:8px;bottom:auto;right:8px}
   /* Let every card size the same grid cell so the arrows stay centered. */
@@ -709,8 +709,11 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
     max-width: none;
   }
 
-  .page-hero .hero h2 {
+  .page-hero .hero :is(h1, h2) {
     font-size: var(--type-title);
+  }
+
+  .page-hero .hero h2 {
     line-height: 1.1;
     letter-spacing: -.035em;
     margin: 0 0 25px;
@@ -728,14 +731,81 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
   }
 }
 
+.hero-scroll { display: none; }
+
+@media screen and (700px < width < 1260px) {
+  .page-hero {
+    background-image:
+      radial-gradient(ellipse at 18% 50%, var(--paper) 0%, transparent 65%),
+      linear-gradient(90deg, var(--paper) 0%, #f5f1e8f5 42%, #f5f1e8e6 58%, transparent 80%),
+      var(--hero-image);
+  }
+
+  .page-hero .hero :is(h1, h2) {
+    max-width: 64%;
+    font-size: clamp(2.25rem, 4.7vw, 4rem);
+  }
+}
+
 @media screen and (max-width: 700px) {
   .page-hero {
-    background: var(--paper);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-image:
+      linear-gradient(180deg, rgb(0 0 0 / 62%), rgb(0 0 0 / 48%) 55%, rgb(0 0 0 / 68%)),
+      var(--hero-image);
+    color: #fff;
+  }
+
+  /* The opening hero fills the screen below the navigation. */
+  :is(.home-hero, .stories-hero, .about-hero) {
+    min-height: calc(100svh - var(--site-header-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .page-hero > .hero {
+    padding-block: 40px;
+  }
+
+  .page-hero :is(.eyebrow, h1 em, h2 em, .intro) {
+    color: #fff;
+  }
+
+  .page-hero .hero :is(h1, h2) {
+    max-width: none;
+    font-size: clamp(2rem, 7.5vw, 2.5rem);
   }
 
   .page-hero .intro {
     max-width: 48ch;
     min-height: auto;
+  }
+
+  .page-hero .hero-scroll {
+    position: absolute;
+    inset: auto auto 16px 50%;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(255 255 255 / 65%);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 35%);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .page-hero .hero-scroll:is(:hover, :focus-visible) {
+    color: #fff;
+    background: rgb(0 0 0 / 65%);
+    outline-color: #fff;
+  }
+
+  .page-hero + :is(.stories-intro, .about-body, .about-section) {
+    padding-top: 28px;
   }
 }
 
@@ -743,4 +813,5 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
   .page-hero {
     background-image: none;
   }
+
 }
