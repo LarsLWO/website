@@ -97,6 +97,7 @@ Alle folgenden Skripte liegen in `assets/js/` und werden mit `defer` eingebunden
 | `contact.js` | Global: E-Mail-Adresse aus den vorbereiteten Daten zusammensetzen |
 | `story-card-audio.js` | Global: Audiowiedergabe über Kartenaktionen steuern |
 | `story-carousel.js` | Startseite: Navigation durch Textkarten |
+| `image-parallax.js` | Global: Scrollbewegung der Hero-, Bildband- und Artikelbilder; berücksichtigt reduzierte Bewegung und aktualisiert nur sichtbare Bilder |
 | `story-search.js` | Textübersicht: Volltextsuche, Genre-/Tagfilter, Trefferreihenfolge, Vorschau und URL-Zustand |
 | `song-player.js` | Seiten mit Audio: Informationsdialog zum Song öffnen und schließen |
 | `elapsed-years.js` | Autorenseite: Jahresangaben im Browser aktualisieren |

@@ -23,22 +23,35 @@ description: "Ich bin Lars Wollny. Ich schreibe über familiäre Spannungen, Ste
 
     {% include selected-quote.html %}
 
-    <section class="about-section about-future" aria-labelledby="morgen">
-      <img class="future-image" src="{{ '/assets/images/optimized/hero-hinter-den-worten-tunnel-lars-wollny.webp' | relative_url }}" alt="Menschen in einem beleuchteten Tunnel" width="2172" height="724" loading="lazy" decoding="async">
-      <div class="future-copy">
-        <p class="future-kicker">Wenn aus Möglichkeiten Wirklichkeit wird.</p>
+    <section class="about-section about-image-section" aria-labelledby="morgen">
+      <figure class="about-section-visual">
+        <div class="image-band">
+          <img class="image-band-image" src="{{ '/assets/images/optimized/hero-hinter-den-worten-tunnel-lars-wollny.webp' | relative_url }}" alt="Menschen in einem beleuchteten Tunnel" width="2172" height="724" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="image-band-caption">Wenn aus Möglichkeiten Wirklichkeit wird.</figcaption>
+      </figure>
+      <div class="about-section-copy">
         <h2 id="morgen">Erzähl mir von morgen.</h2>
-        <p class="future-question">Wie wollen wir leben? Und welche Entscheidungen treffen wir heute, die dieses Morgen bestimmen?</p>
+        <p class="about-section-intro">Wie wollen wir leben? Und welche Entscheidungen treffen wir heute, die dieses Morgen bestimmen?</p>
         <p>In meinen dystopischen Geschichten gehe ich solchen Fragen nach. Mich interessiert, wann Ordnung zum Zwang wird, weshalb Menschen Macht hinnehmen und was geschieht, wenn jemand beginnt, Fragen zu stellen. Es geht nie nur um später. Es geht immer auch um jetzt.</p>
         {% include tagged-text-links.html tag='Gesellschaft' label='Texte über Gesellschaft' %}
       </div>
     </section>
 
-    <section class="about-section" aria-labelledby="kinder">
-      <h2 id="kinder">Geschichten für meine Kinder.</h2>
-      <p>Meine Kinder bringen ihre Ideen ganz spontan mit: beim Ausflug, im Bus oder beim Abendessen. Und besonders gern vor dem Schlafengehen. Manchmal wird daraus eine Geschichte, manchmal ein Lied.</p>
-      <p>So sind beim gemeinsamen Erfinden der Songtext „Jeder Dussel hat ’nen Fussel“ und die bislang unveröffentlichten Abenteuer von „Löckchen und Söckchen“ entstanden.</p>
-      {% include tagged-text-links.html tag='Kinder' label='Texte für Kinder' %}
+    <section class="about-section about-image-section" aria-labelledby="kinder">
+      <figure class="about-section-visual">
+        <div class="image-band">
+          <img class="image-band-image" src="{{ '/assets/images/optimized/loeckchen-und-soeckchen-lars-wollny.webp' | relative_url }}" alt="Illustration zu Löckchen und Söckchen: ein lockiges Kind und ein Kaninchen vor einem Baumhaus, umgeben von Waldtieren" width="2172" height="724" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="image-band-caption">Wenn aus kleinen Ideen Geschichten werden.</figcaption>
+      </figure>
+      <div class="about-section-copy">
+        <h2 id="kinder">Geschichten für meine Kinder.</h2>
+        <p class="about-section-intro">Was wäre, wenn …? Mit meinen Kindern erfinde ich Geschichten und Lieder. Ihre Ideen geben dabei oft die Richtung vor.</p>
+        <p>Meine Kinder bringen ihre Ideen ganz spontan mit: beim Ausflug, im Bus oder beim Abendessen. Und besonders gern vor dem Schlafengehen. Manchmal wird daraus eine Geschichte, manchmal ein Lied.</p>
+        <p>So sind beim gemeinsamen Erfinden der Songtext „Jeder Dussel hat ’nen Fussel“ und die bislang unveröffentlichten Abenteuer von „Löckchen und Söckchen“ entstanden.</p>
+        {% include tagged-text-links.html tag='Kinder' label='Texte für Kinder' %}
+      </div>
     </section>
 
     <div class="about-closing">

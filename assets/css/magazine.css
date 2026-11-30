@@ -184,9 +184,9 @@
 @media(max-width:700px){.about-section{margin-bottom:36px}}
 @media print{.about-section{max-width:none;margin-bottom:12pt}.about-section>p{margin:0 0 7pt}}
 
-/* A contained image band keeps the dystopian theme in the page's reading flow. */
+/* Contained image bands introduce the author's writing themes within the reading flow. */
 @media screen {
-  .about-future {
+  .about-image-section {
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -195,7 +195,7 @@
     padding-top: 36px;
   }
 
-  .future-image {
+  .image-band-image {
     width: 100%;
     height: auto;
     aspect-ratio: 4.6 / 1;
@@ -203,23 +203,28 @@
     object-position: center 53%;
   }
 
-  .future-copy { max-width: 740px; }
-  .future-copy p { margin: 0 0 20px; }
-  .future-copy .future-kicker {
-    margin-bottom: 16px;
+  .about-section-visual { margin: 0; }
+  .image-band-caption {
+    margin-top: 10px;
     color: var(--muted);
     font: 14px/1.5 Arial, sans-serif;
   }
-  .future-question { color: var(--accent); }
-  .future-copy .related-texts { margin-bottom: 0; }
+  .about-section-copy { max-width: 740px; }
+  .about-section-copy p { margin: 0 0 20px; }
+  .about-section-intro { color: var(--accent); }
+  .about-section-copy .related-texts { margin-bottom: 0; }
 }
 
 @media screen and (max-width: 850px) {
-  .about-future { padding-top: 28px; }
-  .future-image { aspect-ratio: 2.5 / 1; }
+  .about-image-section { padding-top: 28px; }
+  .image-band-image { aspect-ratio: 2.5 / 1; }
 }
 
-@media print { .future-image { display: none; } }
+@media print {
+  .image-band-image { display: none; }
+  .about-section-visual { margin: 0 0 6pt; }
+  .image-band-caption { font: 8pt/1.3 Arial, sans-serif; color: var(--muted); }
+}
 
 /* A single editorial excerpt, with its source below. */
 .literary-quote{margin:0}
@@ -860,4 +865,68 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
     background-image: none;
   }
 
+}
+
+/* Scroll only hero, image-band and article photo layers; text and controls stay in place. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .parallax-ready {
+    --parallax-offset: 0px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero.parallax-ready {
+    --parallax-range: 80px;
+    isolation: isolate;
+  }
+
+  .page-hero.parallax-ready::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--parallax-range)) 0;
+    z-index: -1;
+    background-image: inherit;
+    background-position: inherit;
+    background-size: cover;
+    pointer-events: none;
+    transform: translate3d(0, var(--parallax-offset), 0);
+  }
+
+  .article-image.parallax-ready { --parallax-range: 60px; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; }
+  .image-band.parallax-ready { --parallax-range: 56px; aspect-ratio: 4.6 / 1; }
+
+  .article-image.parallax-ready > picture,
+  .image-band.parallax-ready > img {
+    position: absolute;
+    inset: calc(-1 * var(--parallax-range)) 0;
+    width: 100%;
+    height: calc(100% + 2 * var(--parallax-range));
+    transform: translate3d(0, var(--parallax-offset), 0);
+  }
+
+  .article-image.parallax-ready > picture > img,
+  .image-band.parallax-ready > img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .image-band.parallax-ready > img {
+    height: calc(100% + 2 * var(--parallax-range));
+  }
+
+  .page-hero.parallax-visible::before,
+  .article-image.parallax-visible > picture,
+  .image-band.parallax-visible > img { will-change: transform; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (max-width: 850px) {
+  .image-band.parallax-ready { aspect-ratio: 2.5 / 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (max-width: 700px) {
+  .page-hero.parallax-ready, .article-image.parallax-ready { --parallax-range: 24px; }
+  .image-band.parallax-ready { --parallax-range: 20px; }
 }
