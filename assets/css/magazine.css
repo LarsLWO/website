@@ -82,6 +82,7 @@
 .background-copy .author-portrait img{position:absolute;top:-24%;left:0;width:185%;max-width:none;height:auto}
 @media(max-width:700px){.background-copy .author-portrait{width:120px;margin-right:16px}}
 @media(max-width:480px){.background-copy .author-portrait{float:none;max-width:100%;margin:0 0 18px}}
+@media(max-width:480px){.about-teaser .author-portrait{float:left;width:clamp(96px,28vw,120px);max-width:40%;margin:0 16px 14px 0}}
 
 /* Align the teaser footers despite different description lengths. */
 .story-card{display:flex;flex-direction:column}
@@ -737,7 +738,15 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
   .page-hero {
     background-image:
       radial-gradient(ellipse at 18% 50%, var(--paper) 0%, transparent 65%),
-      linear-gradient(90deg, var(--paper) 0%, #f5f1e8f5 42%, #f5f1e8e6 58%, transparent 80%),
+      linear-gradient(90deg,
+        var(--paper) 0%,
+        #f5f1e8fa 22%,
+        #f5f1e8eb 40%,
+        #f5f1e8c7 54%,
+        #f5f1e885 68%,
+        #f5f1e83b 82%,
+        #f5f1e80d 94%,
+        transparent 100%),
       var(--hero-image);
   }
 
