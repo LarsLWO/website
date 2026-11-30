@@ -89,7 +89,7 @@ Das Teilen-Menü ist im Quellprojekt zentral gepflegt. Dass es im fertigen HTML 
 
 ## JavaScript und CSS
 
-Alle folgenden Skripte liegen in `assets/js/` und werden mit `defer` eingebunden.
+Alle folgenden Skripte liegen in `assets/js/`. `page-hero.js` wird direkt hinter der Navigation synchron geladen, damit deren Höhe vor dem Aufbau des Heros feststeht. Die übrigen Skripte werden mit `defer` eingebunden.
 
 | Datei | Aufgabe und Einbindung |
 | --- | --- |
@@ -97,7 +97,8 @@ Alle folgenden Skripte liegen in `assets/js/` und werden mit `defer` eingebunden
 | `contact.js` | Global: E-Mail-Adresse aus den vorbereiteten Daten zusammensetzen |
 | `story-card-audio.js` | Global: Audiowiedergabe über Kartenaktionen steuern |
 | `story-carousel.js` | Startseite: Navigation durch Textkarten |
-| `image-parallax.js` | Global: Scrollbewegung der Hero-, Bildband- und Artikelbilder; berücksichtigt reduzierte Bewegung und aktualisiert nur sichtbare Bilder |
+| `page-hero.js` | Global: misst die Navigation vor dem Hero-Aufbau, aktualisiert die Höhe bei Größenänderungen und bindet die Weiterlese-Links nach dem DOM-Aufbau |
+| `image-parallax.js` | Global: Scrollbewegung der Hero-, Bildband- und Artikelbilder im vorhandenen Bildüberstand; Desktop-Heros haben bei Bedarf eine kleine Reserve mit höchstens 5 % zusätzlichem Zoom; berücksichtigt reduzierte Bewegung und aktualisiert nur sichtbare Bilder |
 | `story-search.js` | Textübersicht: Volltextsuche, Genre-/Tagfilter, Trefferreihenfolge, Vorschau und URL-Zustand |
 | `song-player.js` | Seiten mit Audio: Informationsdialog zum Song öffnen und schließen |
 | `elapsed-years.js` | Autorenseite: Jahresangaben im Browser aktualisieren |
@@ -258,7 +259,8 @@ Bei einer Veröffentlichung der lokal erzeugten Ausgabe wird der Inhalt von `_si
 - **SEO:** `seo.html` erzeugt Titel, Beschreibungen, Canonical-Links, Open-Graph- und Twitter-Metadaten. `structured-data.html` ergänzt unter anderem Website, Autor, Seite, literarisches Werk und gegebenenfalls Audio als JSON-LD.
 - **Sitemap und Feed:** Eigene Liquid-Vorlagen; der RSS-Feed enthält bis zu 20 Texte, nach Datum absteigend. Die Sitemap berücksichtigt die vorgesehenen Ausschlussfelder und Bildangaben.
 - **Bilder:** Das Artikelbild-Include erwartet bei gesetztem `image_webp_base` WebP-Dateien mit den Endungen `-480.webp`, `-800.webp` und `-1280.webp`. Wichtige Bilder laden priorisiert, weitere verzögert. Die Varianten liegen fertig im Repository; ein automatischer Bildkonverter ist nicht enthalten.
-- **Hero-Bilder und Bildbänder:** Die Motive liegen unter `assets/images/optimized/hero/` als `hero-large-*.webp` mit 1774 × 887 Pixeln (2:1). Home und „Hinter den Worten“ verwenden aktuell die Herbstvarianten; die Auswahl steht in `magazine.css`. Die beiden Bildbänder in `ueber-mich.html` verwenden die `stock`-Motive. Ihre sichtbaren Rahmen haben am Desktop 3:1 und bis 850 Pixel Bildschirmbreite 2:1, mit zusätzlicher Bildfläche für Parallax.
+- **Hero-Bilder und Bildbänder:** Die Motive liegen unter `assets/images/optimized/hero/` als `hero-large-*.webp` mit 1774 × 887 Pixeln (2:1). Home und „Hinter den Worten“ verwenden aktuell die Herbstvarianten; die Auswahl steht in `magazine.css`. Die beiden Bildbänder in `ueber-mich.html` verwenden die `stock`-Motive. Ihre sichtbaren Rahmen haben am Desktop 2,4:1 und bis 850 Pixel Bildschirmbreite 2,3:1. Ab 600 Pixel sichtbarer Fensterhöhe füllen die drei Einstiegsheros mindestens die verbleibende Höhe unter der Navigation (`100dvh` abzüglich der von `page-hero.js` gemessenen Headerhöhe). Längerer Text darf den Bereich vergrößern; in flacheren Fenstern richtet sich die Höhe nach dem Inhalt, mit kleineren Innenabständen. Parallax nutzt den vorhandenen vertikalen Beschnitt. Zusätzlich erhalten die Desktop-Heros bis zu 2,5 % ihrer Höhe je Bildkante als Reserve (jeweils höchstens 20 Pixel), sodass der zusätzliche Zoom höchstens 5 % beträgt. Mobil sowie für Bildbänder und Artikelbilder bleibt es beim natürlichen Bildüberstand. Der Kontrastverlauf über den Hero-Fotos bewegt sich nicht mit.
+- **Stabiler Bildaufbau:** Das Seitenverhältnis der Hero-Dateien steht als `--hero-image-ratio: 2` im CSS und muss bei einem Formatwechsel mitgeändert werden. So benötigt Parallax keinen zusätzlichen Bildladevorgang zur Größenbestimmung. Bereits sichtbare Bilder behalten beim Aktivieren ihren ursprünglichen Ausschnitt; ihre Bewegung beginnt relativ zur Anfangsposition. Die Headerhöhe wird vor dem Hero-Aufbau auf dem Dokumentwurzelelement gesetzt.
 - **Audio:** MP3-Dateien werden lokal über HTML-Audio ausgeliefert. Karten laden Audio mit `preload="none"`; der Songdialog wird durch ein separates Skript ergänzt.
 
 ## Sicherheit und externe Dienste

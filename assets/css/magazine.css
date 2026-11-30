@@ -195,7 +195,7 @@
     padding-top: 36px;
   }
 
-  .image-band { --image-band-ratio: 3 / 1; }
+  .image-band { --image-band-ratio: 2.4 / 1; }
 
   .image-band-image {
     width: 100%;
@@ -219,7 +219,7 @@
 
 @media screen and (max-width: 850px) {
   .about-image-section { padding-top: 28px; }
-  .image-band { --image-band-ratio: 2 / 1; }
+  .image-band { --image-band-ratio: 2.3 / 1; }
 }
 
 @media print {
@@ -724,14 +724,38 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
 
 @media screen {
   .page-hero {
+    --hero-image-ratio: 2;
+    --hero-parallax-overscan: 0;
+    --hero-parallax-reserve-max: 20px;
+    position: relative;
+    isolation: isolate;
     margin-inline: calc((100% - 100cqw) / 2);
     background-color: var(--sand);
-    background-image:
+    --hero-shading:
       radial-gradient(ellipse at 18% 50%, var(--paper) 0%, transparent 65%),
-      linear-gradient(90deg, #f5f1e8b8, #f5f1e88c 45%, transparent 74%),
-      var(--hero-image);
-    background-position: right center;
+      linear-gradient(90deg, #f5f1e8b8, #f5f1e88c 45%, transparent 74%);
+  }
+
+  /* Keep the same photo layers before and after JavaScript initializes. */
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * min(calc(var(--hero-parallax-overscan) * 1%), var(--hero-parallax-reserve-max))) 0;
+    z-index: -2;
+    background-image: var(--hero-image);
+    background-position: right calc(50% + var(--parallax-offset, 0px));
     background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  .page-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--hero-shading);
+    pointer-events: none;
   }
 
   .home-hero {
@@ -772,11 +796,28 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
   }
 }
 
+/* Center desktop hero content without forcing a tall image in short windows. */
+@media screen and (min-width: 701px) {
+  .page-hero {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Fill the visible viewport below the navigation when there is enough height.
+   A minimum, rather than a fixed height, lets longer text and larger fonts grow. */
+@media screen and (min-height: 600px) {
+  :is(.home-hero, .stories-hero, .about-hero) {
+    min-height: calc(100vh - var(--site-header-height, 0px));
+    min-height: calc(100dvh - var(--site-header-height, 0px));
+  }
+}
+
 .hero-scroll { display: none; }
 
 @media screen and (700px < width < 1260px) {
   .page-hero {
-    background-image:
+    --hero-shading:
       radial-gradient(ellipse 70% 65% at 20% 50%,
         #f5f1e8b3 0%, #f5f1e88c 35%, #f5f1e84d 65%, transparent 100%),
       linear-gradient(90deg,
@@ -784,8 +825,7 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
         #f5f1e8b3 50%,
         #f5f1e88c 64%,
         #f5f1e833 82%,
-        transparent 100%),
-      var(--hero-image);
+        transparent 100%);
   }
 
   .page-hero .hero :is(h1, h2) {
@@ -800,21 +840,18 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background-image:
+    --hero-shading:
       linear-gradient(180deg,
         #f5f1e84d 0%,
         #f5f1e8bf 20%,
         #f5f1e8f0 35%,
         #f5f1e8f0 60%,
         #f5f1e8a6 78%,
-        #f5f1e847 100%),
-      var(--hero-image);
+        #f5f1e847 100%);
     color: var(--ink);
   }
 
-  /* The opening hero fills the screen below the navigation. */
   :is(.home-hero, .stories-hero, .about-hero) {
-    min-height: calc(100svh - var(--site-header-height, 0px));
     padding-bottom: 76px;
   }
 
@@ -862,9 +899,14 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
   }
 }
 
+@media screen and (max-height: 599px) {
+  .page-hero > .hero { padding-block: 32px; }
+}
+
 @media screen and (forced-colors: active) {
-  .page-hero {
-    background-image: none;
+  .page-hero::before,
+  .page-hero::after {
+    display: none;
   }
 
 }
@@ -872,30 +914,18 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
 /* Scroll only hero, image-band and article photo layers; text and controls stay in place. */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .parallax-ready {
+    --parallax-range: 0px;
     --parallax-offset: 0px;
     position: relative;
     overflow: hidden;
   }
 
   .page-hero.parallax-ready {
-    --parallax-range: 80px;
-    isolation: isolate;
+    --parallax-max: 80px;
   }
 
-  .page-hero.parallax-ready::before {
-    content: "";
-    position: absolute;
-    inset: calc(-1 * var(--parallax-range)) 0;
-    z-index: -1;
-    background-image: inherit;
-    background-position: inherit;
-    background-size: cover;
-    pointer-events: none;
-    transform: translate3d(0, var(--parallax-offset), 0);
-  }
-
-  .article-image.parallax-ready { --parallax-range: 60px; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; }
-  .image-band.parallax-ready { --parallax-range: 56px; aspect-ratio: var(--image-band-ratio); }
+  .article-image.parallax-ready { --parallax-max: 60px; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; }
+  .image-band.parallax-ready { --parallax-max: 56px; aspect-ratio: var(--image-band-ratio); }
 
   .article-image.parallax-ready > picture,
   .image-band.parallax-ready > img {
@@ -919,12 +949,20 @@ a[href^="https://"]:not([href*="larswollny.de"])::after{content:"";display:inlin
     height: calc(100% + 2 * var(--parallax-range));
   }
 
-  .page-hero.parallax-visible::before,
   .article-image.parallax-visible > picture,
   .image-band.parallax-visible > img { will-change: transform; }
 }
 
+/* At most 2.5% extra height per edge: never more than 5% additional zoom.
+   This reserve exists before the first paint, so activation cannot change the crop. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (min-width: 701px) {
+  .page-hero {
+    --hero-parallax-overscan: 2.5;
+    overflow: hidden;
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (max-width: 700px) {
-  .page-hero.parallax-ready, .article-image.parallax-ready { --parallax-range: 24px; }
-  .image-band.parallax-ready { --parallax-range: 20px; }
+  .page-hero.parallax-ready, .article-image.parallax-ready { --parallax-max: 24px; }
+  .image-band.parallax-ready { --parallax-max: 20px; }
 }
