@@ -11,12 +11,12 @@
 {"@type":"ListItem","position":4,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
 {%- endif -%}
 {%- else -%}
-<li><a href="{{ '/' | relative_url }}"><span class="link-label">Startseite</span></a></li>
-<li><span aria-hidden="true">›</span>{% if page.url == breadcrumb_overview.url %}<span aria-current="page">{{ breadcrumb_overview.title | escape }}</span>{% else %}<a href="{{ breadcrumb_overview.url | relative_url }}"><span class="link-label">{{ breadcrumb_overview.title | escape }}</span></a>{% endif %}</li>
+<li class="breadcrumb-home"><a href="{{ '/' | relative_url }}"><span class="link-label">Startseite</span></a></li>
+<li class="breadcrumb-overview{% if page.url == breadcrumb_overview.url %} breadcrumb-current{% else %} breadcrumb-middle{% unless page.collection == 'texts' %} breadcrumb-parent{% endunless %}{% endif %}"><span aria-hidden="true">›</span>{% if page.url == breadcrumb_overview.url %}<span aria-current="page">{{ breadcrumb_overview.title | escape }}</span>{% else %}<a href="{{ breadcrumb_overview.url | relative_url }}" aria-label="{{ breadcrumb_overview.title | escape }}"><span class="link-label"><span class="breadcrumb-label">{{ breadcrumb_overview.title | escape }}</span><span class="breadcrumb-short-label" aria-hidden="true">…</span></span></a>{% endif %}</li>
 {%- if breadcrumb_category -%}
-<li><span aria-hidden="true">›</span>{% if page.collection == 'texts' %}<a href="{{ breadcrumb_category.url | relative_url }}"><span class="link-label">{{ breadcrumb_category.title | escape }}</span></a>{% else %}<span aria-current="page">{{ breadcrumb_category.title | escape }}</span>{% endif %}</li>
+<li class="breadcrumb-category{% if page.collection == 'texts' %} breadcrumb-middle breadcrumb-parent{% else %} breadcrumb-current{% endif %}"><span aria-hidden="true">›</span>{% if page.collection == 'texts' %}<a href="{{ breadcrumb_category.url | relative_url }}" aria-label="{{ breadcrumb_category.title | escape }}"><span class="link-label"><span class="breadcrumb-label">{{ breadcrumb_category.title | escape }}</span><span class="breadcrumb-short-label" aria-hidden="true">…</span></span></a>{% else %}<span aria-current="page">{{ breadcrumb_category.title | escape }}</span>{% endif %}</li>
 {%- endif -%}
 {%- if page.collection == 'texts' -%}
-<li><span aria-hidden="true">›</span><span aria-current="page"{% if page.title_lang %} lang="{{ page.title_lang | escape }}"{% endif %}>{{ page.title | escape }}</span></li>
+<li class="breadcrumb-current"><span aria-hidden="true">›</span><span aria-current="page"{% if page.title_lang %} lang="{{ page.title_lang | escape }}"{% endif %}>{{ page.title | escape }}</span></li>
 {%- endif -%}
 {%- endif -%}

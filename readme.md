@@ -121,6 +121,8 @@ Jekyll verarbeitet `_texts/` als Collection `texts`. Die Unterordner `kurzgeschi
 
 `_data/text_categories.yml` enthält Namen und URLs der Textarten für Navigation und Breadcrumbs. `_includes/text-overview.html` erzeugt die drei Übersichten. Breadcrumbs erscheinen sichtbar und als JSON-LD. Einzelheiten und der Cloudflare-Import für die bisherigen URLs stehen in [docs/URL-MIGRATION.md](docs/URL-MIGRATION.md). Die CSV muss bei der Veröffentlichung separat in Cloudflare aktiviert werden.
 
+Bis 700 Pixel Bildschirmbreite bleiben Breadcrumbs einzeilig: Bei mehr als zwei Ebenen zeigt die Navigation Startseite, einen mit „…“ beschrifteten Link zur direkten übergeordneten Rubrik und die aktuelle Seite. Sehr lange aktuelle Titel werden bei Platzmangel mit Auslassungspunkten gekürzt. Am Desktop und in den strukturierten Daten bleibt der vollständige Pfad erhalten. Im Startseitenkarussell sind die äußeren Bildkanten eckig: links in der linken Spalte, rechts in der rechten Spalte und mobil auf beiden Seiten. Bei den thematischen Textlinks auf „Hinter den Worten“ erscheinen die Punkttrenner nur zwischen Einträgen derselben Zeile.
+
 ### Einen neuen Text anlegen
 
 1. Eine neue `.md`-Datei im passenden Ordner anlegen: `_texts/kurzgeschichten/` für Kurzgeschichten oder `_texts/lyrik/` für Gedichte und Songtexte.
