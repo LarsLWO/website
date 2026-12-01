@@ -1,0 +1,13 @@
+overview:
+  title: Geschriebenes
+  url: /texte/
+
+categories:
+  - id: kurzgeschichten
+    title: Kurzgeschichten
+    url: /texte/kurzgeschichten/
+    description: "Von unerwarteten Begegnungen, eigensinnigen Menschen und kleinen Brüchen im Alltag. Geschichten – mal leise, mal komisch, mal mit einem Blick in den Abgrund."
+  - id: lyrik
+    title: Lyrik
+    url: /texte/lyrik/
+    description: "Gedichte und Songtexte. Beobachtungen, Gedanken und kleine Eigenheiten des Lebens – in Versen und manchmal auch mit Musik."

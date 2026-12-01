@@ -1,15 +1,13 @@
 ---
 layout: story
 title: "Jeder Dussel hat ’nen Fussel"
-text_type: "Songtext"
-genre: "Songtext"
-song_idea_credit: "Danke an meine Töchter für die Idee zu diesem Lied!"
 tags:
   - Humor
   - Kinder
-recommendation_tags:
-  - Humor
-  - Kinder
+  - Familie
+text_type: "Lyrik"
+text_format: "Songtext"
+song_idea_credit: "Danke an meine Töchter für die Idee zu diesem Lied!"
 description: "Auf Wunsch meiner Töchter und beim gemeinsamen Tüfteln und Rumblödeln ist das nachfolgende Lied entstanden. Mit musikalischer Interpretation."
 image: /assets/images/stories/jeder-dussel-hat-nen-fussel-randlos.jpeg
 image_webp_base: /assets/images/optimized/jeder-dussel-hat-nen-fussel-randlos

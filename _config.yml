@@ -11,7 +11,21 @@ kramdown:
 collections:
   texts:
     output: true
-    permalink: /:collection/:path/
+    permalink: /texte/:path/
+
+defaults:
+  - scope:
+      path: "_texts/kurzgeschichten"
+      type: texts
+    values:
+      text_category: kurzgeschichten
+      text_type: Kurzgeschichte
+  - scope:
+      path: "_texts/lyrik"
+      type: texts
+    values:
+      text_category: lyrik
+      text_type: Lyrik
 
 timezone: Europe/Berlin
 lang: de-DE

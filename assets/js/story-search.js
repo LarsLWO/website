@@ -2,7 +2,7 @@
   'use strict';
 
   const search = document.getElementById('search');
-  const genre = document.getElementById('genre');
+  const category = document.getElementById('category');
   const reset = document.getElementById('reset');
   const articles = [
     ...document.querySelectorAll('#stories article')
@@ -80,24 +80,35 @@
     preview.appendChild(fragment);
   }
 
-  const filterKeys = ['q', 'genre', 'tag'];
+  const filterKeys = ['q', 'category', 'tag'];
+  const legacyFilterKeys = ['genre', 'form', 'music'];
+  const knownTags = new Set(articles.flatMap(article => article.dataset.tags.split(',').filter(Boolean)));
+  const tagAliases = new Map([
+    ['Gesellschaftskritik', 'Gesellschaft'],
+    ['Vergänglichkeit', 'Erinnerung']
+  ]);
 
   function restoreFiltersFromUrl() {
     const params = new URLSearchParams(window.location.hash.slice(1));
     search.value = params.get('q') || '';
-    genre.value = params.get('genre') || '';
-    activeTag = params.get('tag') || '';
+    const previousGenre = params.get('genre') || '';
+    if (category) category.value = params.get('category') || (previousGenre === 'Lyrik' ? 'lyrik' : '');
+    // Keep previously shared genre/form links usable through the unified tags.
+    const previousTag = ['Lyrik', 'ohne-genre'].includes(previousGenre) ? '' : previousGenre;
+    const requestedTag = params.get('tag') || previousTag || params.get('form') || (params.get('music') === 'with' ? 'Mit Musik' : '');
+    const currentTag = tagAliases.get(requestedTag) || requestedTag;
+    activeTag = knownTags.has(currentTag) ? currentTag : '';
   }
 
   function syncFiltersToUrl(mode = 'push') {
     const url = new URL(window.location.href);
     const fragment = new URLSearchParams();
-    const values = { q: search.value.trim(), genre: genre.value, tag: activeTag };
+    const values = { q: search.value.trim(), category: category?.value || '', tag: activeTag };
     Object.entries(values).forEach(([key, value]) => {
       if (value) fragment.set(key, value);
     });
     const previousFragment = new URLSearchParams(url.hash.slice(1));
-    if (fragment.size || filterKeys.some(key => previousFragment.has(key))) {
+    if (fragment.size || [...filterKeys, ...legacyFilterKeys].some(key => previousFragment.has(key))) {
       url.hash = fragment.toString();
     }
     if (url.href !== window.location.href) {
@@ -121,16 +132,18 @@
     if (currentRevision !== revision) return;
     grid.removeAttribute('aria-busy');
     let visible = 0;
+    const availableCategories = new Set();
     const results = articles.map((article, order) => {
       const title = normalize(article.dataset.title);
-      const storyGenres = article.dataset.genre.split('|');
       const tags = article.dataset.tags.split(',');
-      const metadata = normalize([title, ...storyGenres, article.dataset.description || '', ...tags].join(' '));
+      const metadata = normalize([title, article.dataset.textType, article.dataset.description || '', ...tags].join(' '));
       const content = index.get(article.dataset.url) || '';
       const fullText = metadata + ' ' + normalize(content);
       const matchesSearch = terms.every(term => fullText.includes(term));
-      const show = matchesSearch && (!genre.value || storyGenres.includes(genre.value)) &&
-        (!activeTag || tags.includes(activeTag));
+      const matchesCategory = !category?.value || article.dataset.category === category.value;
+      const matchesTag = !activeTag || tags.includes(activeTag);
+      const show = matchesSearch && matchesCategory && matchesTag;
+      if (matchesSearch && matchesTag) availableCategories.add(article.dataset.category);
       if (!show) {
         article.querySelector('audio')?.pause();
         article.querySelector('.story-share')?.removeAttribute('open');
@@ -143,6 +156,11 @@
       const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 10 : metadata.includes(term) ? 3 : 1), 0);
       return {article, order, score};
     });
+    if (category) {
+      for (const option of category.options) {
+        option.disabled = !availableCategories.has(option.value) && option.value !== '' && option.value !== category.value;
+      }
+    }
     results.sort((a, b) => terms.length ? b.score - a.score || a.order - b.order : a.order - b.order);
     const focusedElement = document.activeElement;
     results.forEach(result => grid.appendChild(result.article));
@@ -172,8 +190,8 @@
     filterStories();
   });
 
-  // Genre-Auswahl
-  genre.addEventListener('change', () => {
+  // Text type filters the existing cards without navigating to another page.
+  category?.addEventListener('change', () => {
     syncFiltersToUrl();
     filterStories();
   });
@@ -203,7 +221,7 @@
   // Alle Filter zurücksetzen
   reset.addEventListener('click', () => {
     search.value = '';
-    genre.value = '';
+    if (category) category.value = '';
     activeTag = '';
     syncFiltersToUrl();
     filterStories();

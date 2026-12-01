@@ -18,13 +18,14 @@
       "image": {{ site.author_image | absolute_url | jsonify }}
     },
     {
-      "@type": "{% if page.nav == 'about' %}ProfilePage{% elsif page.url == '/stories/' %}CollectionPage{% else %}WebPage{% endif %}",
+      "@type": "{% if page.nav == 'about' %}ProfilePage{% elsif page.text_overview %}CollectionPage{% else %}WebPage{% endif %}",
       "@id": {{ canonical_url | append: '#webpage' | jsonify }},
       "url": {{ canonical_url | jsonify }},
       "name": {{ seo_title | jsonify }},
       "description": {{ seo_description | jsonify }},
       "inLanguage": "de-DE",
-      "isPartOf": {"@id": {{ '/' | absolute_url | append: '#website' | jsonify }}}{% if page.nav == 'home' or page.nav == 'about' %},
+      "isPartOf": {"@id": {{ '/' | absolute_url | append: '#website' | jsonify }}}{% if page.text_overview or page.collection == 'texts' %},
+      "breadcrumb": {"@id": {{ canonical_url | append: '#breadcrumb' | jsonify }}}{% endif %}{% if page.nav == 'home' or page.nav == 'about' %},
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": {{ site.author_image | absolute_url | jsonify }},
@@ -41,7 +42,6 @@
       "headline": {{ page.title | jsonify }},
       "description": {{ seo_description | jsonify }},
       "inLanguage": {{ page.text_lang | default: site.lang | jsonify }},
-      "genre": {{ page.genre | jsonify }},
       "keywords": {{ page.tags | join: ', ' | jsonify }},
 {% capture story_audio_json %}
   {% assign audio_separator = '' %}
@@ -64,6 +64,11 @@
       "author": {"@id": {{ '/' | absolute_url | append: '#author' | jsonify }}},
       "mainEntityOfPage": {"@id": {{ canonical_url | append: '#webpage' | jsonify }}}{% if page.date %},
       "datePublished": {{ page.date | date: '%Y-%m-%d' | jsonify }}{% endif %}
+    }{% endif %}{% if page.text_overview or page.collection == 'texts' %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [{% include breadcrumb-items.html format='json' %}]
     }{% endif %}
   ]
 }

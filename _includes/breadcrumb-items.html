@@ -1,0 +1,22 @@
+{%- assign breadcrumb_overview = site.data.text_categories.overview -%}
+{%- assign breadcrumb_category = nil -%}
+{%- if page.text_category -%}{%- assign breadcrumb_category = site.data.text_categories.categories | where: 'id', page.text_category | first -%}{%- endif -%}
+{%- if include.format == 'json' -%}
+{"@type":"ListItem","position":1,"name":"Startseite","item":{{ '/' | absolute_url | jsonify }}},
+{"@type":"ListItem","position":2,"name":{{ breadcrumb_overview.title | jsonify }},"item":{{ breadcrumb_overview.url | absolute_url | jsonify }}}
+{%- if breadcrumb_category -%},
+{"@type":"ListItem","position":3,"name":{{ breadcrumb_category.title | jsonify }},"item":{{ breadcrumb_category.url | absolute_url | jsonify }}}
+{%- endif -%}
+{%- if page.collection == 'texts' -%},
+{"@type":"ListItem","position":4,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}
+{%- endif -%}
+{%- else -%}
+<li><a href="{{ '/' | relative_url }}"><span class="link-label">Startseite</span></a></li>
+<li><span aria-hidden="true">›</span>{% if page.url == breadcrumb_overview.url %}<span aria-current="page">{{ breadcrumb_overview.title | escape }}</span>{% else %}<a href="{{ breadcrumb_overview.url | relative_url }}"><span class="link-label">{{ breadcrumb_overview.title | escape }}</span></a>{% endif %}</li>
+{%- if breadcrumb_category -%}
+<li><span aria-hidden="true">›</span>{% if page.collection == 'texts' %}<a href="{{ breadcrumb_category.url | relative_url }}"><span class="link-label">{{ breadcrumb_category.title | escape }}</span></a>{% else %}<span aria-current="page">{{ breadcrumb_category.title | escape }}</span>{% endif %}</li>
+{%- endif -%}
+{%- if page.collection == 'texts' -%}
+<li><span aria-hidden="true">›</span><span aria-current="page"{% if page.title_lang %} lang="{{ page.title_lang | escape }}"{% endif %}>{{ page.title | escape }}</span></li>
+{%- endif -%}
+{%- endif -%}

@@ -1,13 +1,13 @@
 ---
 layout: story
 title: "Schneewartezeit"
-genre: "Erzählung"
 tags:
-  - "Verbundenheit"
-  - "Erinnerung"
+  - Liebesgeschichte
+  - Freundschaft
+  - Erinnerung
 fallback_texts:
-  - /texts/short/concordia/
-  - /texts/short/gesaessbewusstsein/
+  - /texte/kurzgeschichten/concordia/
+  - /texte/kurzgeschichten/gesaessbewusstsein/
 description: "Eine zufällige Begegnung im Schnee wird zum Beginn einer besonderen Verbindung. Ihre Leben führen sie auf unterschiedliche Wege. Doch der erste Schnee bringt sie jedes Jahr wieder zusammen."
 image: /assets/images/stories/schneewartezeit-zeichnung-farbig-small.jpeg
 image_webp_base: /assets/images/optimized/schneewartezeit

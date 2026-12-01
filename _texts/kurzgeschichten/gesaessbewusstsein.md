@@ -1,12 +1,10 @@
 ---
 layout: story
 title: "Gesäßbewusstsein"
-genre: "Satire"
 tags:
+  - Satire
   - Humor
-  - Zusammenleben
-recommendation_tags:
-  - Humor
+  - Gesellschaft
 description: "Eine groteske Kleingartensatire, in der Gesundheitswahn, Nachbarschaftspolizei und deutsche Spießigkeit in einer Kette immer absurderer Ereignisse aufeinanderprallen."
 image: /assets/images/stories/gesaessbewusstsein-buntstift.jpeg
 image_webp_base: /assets/images/optimized/gesaessbewusstsein-buntstift

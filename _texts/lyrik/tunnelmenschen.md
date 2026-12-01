@@ -1,16 +1,10 @@
 ---
 layout: story
 title: "Tunnelmenschen"
-text_type: "Lyrik"
-genre:
-  - Lyrik
-  - Songtext
 tags:
   - Gesellschaft
   - Entfremdung
-recommendation_tags:
-  - Gesellschaft
-  - Entfremdung
+text_type: "Lyrik"
 description: "Eine kritische, metaphorische Beobachtung – angeregt durch Eindrücke in den Tunneln des Frankfurter Hauptbahnhofs."
 image: /assets/images/stories/tunnelmenschen-randlos.jpeg
 image_webp_base: /assets/images/optimized/tunnelmenschen-randlos
@@ -25,7 +19,7 @@ tabs:
     id: songtext
     text_type: "Songtext"
     content: |
-      (Im Oktober 2026 als Songtext neu verfasst.)
+      (Dark Cinematic Hip-Hop, 2026 – Song bisher unveröffentlicht)
 
       [Intro]
       dieser tunnel

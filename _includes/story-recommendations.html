@@ -2,8 +2,8 @@
 {%- for text in site.texts -%}
   {%- if text.url != page.url and text.published != false -%}
     {%- assign shared_tags = 0 -%}
-    {%- for tag in page.recommendation_tags -%}
-      {%- if text.recommendation_tags contains tag -%}
+    {%- for tag in page.tags -%}
+      {%- if text.tags contains tag -%}
         {%- assign shared_tags = shared_tags | plus: 1 -%}
       {%- endif -%}
     {%- endfor -%}
@@ -28,8 +28,8 @@
           {% for text in recommendation_items %}
             {% if text.url != page.url and text.published != false %}
               {% assign shared_tags = 0 %}
-              {% for tag in page.recommendation_tags %}
-                {% if text.recommendation_tags contains tag %}
+              {% for tag in page.tags %}
+                {% if text.tags contains tag %}
                   {% assign shared_tags = shared_tags | plus: 1 %}
                 {% endif %}
               {% endfor %}

@@ -25,14 +25,14 @@ _config.yml                 Jekyll-Konfiguration und Ausschlüsse beim Build
 _data/
   author.yml                Angaben für die Autorenvorstellung
   legal.yml                 Kontakt- und Anbieterangaben
+  text_categories.yml       Textarten und öffentliche Pfade
 _layouts/
   magazine.html             Gemeinsames Seitengerüst
   story.html                Artikelansicht, eingebettet in magazine.html
 _includes/                  Wiederverwendbare Liquid-/HTML-Komponenten
 _texts/
-  short/                    Kurzgeschichten
-  poems/                    Gedichte
-  songs/                    Songtexte
+  kurzgeschichten/          Kurzgeschichten
+  lyrik/                    Gedichte und Songtexte
 assets/
   css/                      Stylesheets
   js/                       Browser-Skripte
@@ -40,7 +40,10 @@ assets/
   images/optimized/         Vorbereitete responsive Bildvarianten
   audio/                    MP3-Dateien
 index.html                  Startseite mit Textkarussell
-stories.html                Textübersicht mit Suche und Filtern
+stories.html                Gesamtübersicht unter /texte/ mit Suche und Filtern
+texte/kurzgeschichten/      Eigene Übersicht der Kurzgeschichten
+texte/lyrik/                Eigene Übersicht für Gedichte und Songtexte
+docs/                      Nicht veröffentlichte Dokumentation und Cloudflare-301-Import
 ueber-mich.html              Autorenvorstellung und Kontakt
 impressum.html              Impressum
 datenschutz.html            Datenschutzerklärung
@@ -71,9 +74,11 @@ _site/                      Generierte Website; nicht versioniert
 | `song-player.html` | HTML-Audioplayer, Informationsdialog und Fallback-Text |
 | `responsive-image.html` | Artikelbilder mit WebP-`srcset`, Größenangaben und Ladepriorität |
 | `author-portrait.html` | Autorenporträt mit Bildvarianten |
-| `story-recommendations.html` | Auswahl weiterer Texte über `recommendation_tags`, sonst `fallback_texts` |
+| `story-recommendations.html` | Auswahl weiterer Texte über gemeinsame `tags`, sonst `fallback_texts` |
 | `story-recommendation-card.html` | Darstellung eines empfohlenen Textes |
-| `story-classification.html` | Textart und Genre ohne doppelte Bezeichnungen |
+| `story-classification.html` | Textart des Werks |
+| `text-overview.html` | Gemeinsame Gesamt- und Rubrikübersichten mit Suche und Filtern |
+| `breadcrumbs.html`, `breadcrumb-items.html` | Sichtbarer Seitenpfad und dieselben Einträge für JSON-LD |
 | `story-description.html` | Beschreibung mit optionalem Verweis auf einen anderen Text |
 | `story-date.html`, `story-card-dates.html` | Datumsdarstellung |
 | `story-publication.html` | Hinweise auf externe Veröffentlichungen |
@@ -83,7 +88,7 @@ _site/                      Generierte Website; nicht versioniert
 | `seo.html` | Metadaten, Canonical-URL, Social-Metadaten und Favicons |
 | `structured-data.html` | Schema.org-Daten als JSON-LD |
 
-Die Textübersicht in `stories.html` besitzt eigenes Karten-Markup mit Suchmetadaten und Filterelementen. Sie verwendet dabei dieselben Includes für Bilder, Klassifikation, Datum, Beschreibung und Kartenaktionen wie andere Ansichten.
+Die gemeinsame Textübersicht in `_includes/text-overview.html`, eingebunden durch `stories.html` und die beiden Rubrikseiten, besitzt eigenes Karten-Markup mit Suchmetadaten und Filterelementen. Sie verwendet dabei dieselben Includes für Bilder, Klassifikation, Datum, Beschreibung und Kartenaktionen wie andere Ansichten.
 
 Das Teilen-Menü ist im Quellprojekt zentral gepflegt. Dass es im fertigen HTML pro Karte erscheint, ist das Ergebnis der statischen Generierung und erfordert keine mehrfachen Änderungen am Quelltext.
 
@@ -99,7 +104,7 @@ Alle folgenden Skripte liegen in `assets/js/`. `page-hero.js` wird direkt hinter
 | `story-carousel.js` | Startseite: Navigation durch Textkarten |
 | `page-hero.js` | Global: misst die Navigation vor dem Hero-Aufbau, aktualisiert die Höhe bei Größenänderungen und bindet die Weiterlese-Links nach dem DOM-Aufbau |
 | `image-parallax.js` | Global: Scrollbewegung der Hero-, Bildband- und Artikelbilder im vorhandenen Bildüberstand; Desktop-Heros haben bei Bedarf eine kleine Reserve mit höchstens 5 % zusätzlichem Zoom; berücksichtigt reduzierte Bewegung und aktualisiert nur sichtbare Bilder |
-| `story-search.js` | Textübersicht: Volltextsuche, Genre-/Tagfilter, Trefferreihenfolge, Vorschau und URL-Zustand |
+| `story-search.js` | Textübersichten: Volltextsuche, Textart- und Tagfilter, Trefferanzeige, Vorschau und URL-Zustand; alle Filter ohne Seitenwechsel |
 | `song-player.js` | Seiten mit Audio: Informationsdialog zum Song öffnen und schließen |
 | `elapsed-years.js` | Autorenseite: Jahresangaben im Browser aktualisieren |
 
@@ -109,7 +114,9 @@ Die Grundinhalte sind bereits im HTML vorhanden. Ohne JavaScript bleiben Texte, 
 
 ## Inhalte und Front-Matter
 
-Jekyll verarbeitet `_texts/` als Collection `texts`. Die Unterordner strukturieren die Quelldateien. Die URL folgt dem in `_config.yml` definierten Muster `/:collection/:path/`, beispielsweise `/texts/short/concordia/`.
+Jekyll verarbeitet `_texts/` als Collection `texts`. Die Unterordner `kurzgeschichten` und `lyrik` bestimmen die öffentliche Rubrik. Die URL folgt dem in `_config.yml` definierten Muster `/texte/:path/`, beispielsweise `/texte/kurzgeschichten/concordia/`. Defaults setzen `text_category` und `text_type` passend zum Quellordner. Die Gesamtübersicht liegt unter `/texte/`; beide Rubrikpfade besitzen eigene statische Übersichtsseiten.
+
+`_data/text_categories.yml` enthält Namen und URLs der Textarten für Navigation und Breadcrumbs. `_includes/text-overview.html` erzeugt die drei Übersichten. Breadcrumbs erscheinen sichtbar und als JSON-LD. Einzelheiten und der Cloudflare-Import für die bisherigen URLs stehen in [docs/URL-MIGRATION.md](docs/URL-MIGRATION.md). Die CSV muss bei der Veröffentlichung separat in Cloudflare aktiviert werden.
 
 Ein neuer Text besteht aus YAML-Front-Matter und anschließendem Markdown:
 
@@ -119,12 +126,11 @@ layout: story
 title: "Titel des Textes"
 date: "2026-11-22"
 text_type: "Kurzgeschichte"
-genre: "Dystopie"
 description: "Kurze Beschreibung für Übersicht und Metadaten."
 tags:
+  - Dystopie
   - Gesellschaft
-recommendation_tags:
-  - Gesellschaft
+  - Macht
 image: /assets/images/stories/beispiel.jpeg
 image_webp_base: /assets/images/optimized/beispiel
 image_width: 1280
@@ -135,7 +141,10 @@ image_alt: "Beschreibung des Bildinhalts."
 
 Wichtige optionale Felder:
 
-- `text_type`: Textart; Standardwert der Klassifikation ist `Kurzgeschichte`.
+- `text_type`: Über den Quellordner vorbelegt: `Kurzgeschichte` oder `Lyrik`.
+- `tags`: Höchstens drei aussagekräftige Tags pro Text. Gemeinsam verwendete Tags bevorzugen; ein besonders prägender Einzelbegriff darf bleiben. Ein separates Feld `genre` oder `forms` wird nicht gepflegt.
+- `text_format`: Optionaler Darstellungshinweis, etwa `Songtext`, damit die Formatierung unabhängig von den Tags bleibt. Dies ist keine zusätzliche Filter- oder Verzeichnisebene.
+- `text_category`: Über den Quellordner vorbelegte Rubrikkennung für Übersichten und Breadcrumbs.
 - `title_lang`, `text_lang`: Sprache von Titel und Text, etwa `en-GB`.
 - `audio`, `audio_duration`: Lokale Audiodatei und ISO-8601-Dauer, etwa `PT3M58S`.
 - `tabs`: Liste mit Titeln und optionalen Markdown-Inhalten für beliebig viele Textfassungen; Format siehe unten.
@@ -143,12 +152,22 @@ Wichtige optionale Felder:
 - `reading_note`, `show_description`: Lesehinweis und Steuerung der Einleitung.
 - `description_link_text`, `description_link_url`: Verlinkter Bestandteil der Beschreibung.
 - `publication_title`: Hinweis auf eine Veröffentlichung; weitere zugehörige Felder siehe `story-publication.html` und vorhandene Texte.
-- `fallback_texts`: Liste von Artikel-URLs als Empfehlungen, wenn keine passenden Empfehlungstags gefunden werden.
+- `fallback_texts`: Liste von Artikel-URLs als Empfehlungen, wenn keine gemeinsamen Tags gefunden werden.
 - `modified_on`: Änderungsdatum für die Sitemap.
 - `seo_title`, `seo_description`, `social_title`, `social_description`: Gezielte Metadaten-Overrides.
 - `noindex`, `sitemap`: Steuerung von Indexierung und Sitemap-Aufnahme.
 
-`tags` dienen der sichtbaren Verschlagwortung und den Filtern. `recommendation_tags` steuern unabhängig davon die Empfehlungen. Beim Umbenennen oder Verschieben einer Quelldatei mögliche URL-Änderungen und bestehende Verweise beachten.
+`tags` sind die einzige Verschlagwortung. Sie dienen der sichtbaren Kennzeichnung, der Suche, dem Tagfilter und den Empfehlungen. Es gibt keine getrennten Genre- oder Empfehlungstags. Beim Umbenennen oder Verschieben einer Quelldatei mögliche URL-Änderungen und bestehende Verweise beachten.
+
+Neue Kurzgeschichten liegen in `_texts/kurzgeschichten/`, neue Gedichte und Songtexte in `_texts/lyrik/`. Der Quellordner bestimmt die Textart und den URL-Pfad. Für die Tags gilt: maximal drei pro Text, wiederverwendbare inhaltliche Begriffe bevorzugen und prägende Einzelzuordnungen zulassen. Beispiel für „Tunnelmenschen“:
+
+```yaml
+tags:
+  - Gesellschaft
+  - Entfremdung
+```
+
+Die Tags steuern weder die Textformatierung noch die Audiowiedergabe. Songtexte erhalten bei Bedarf `text_format: "Songtext"`; für eine einzelne Tabfassung bleibt `tabs[].text_type` verfügbar. Die tatsächliche MP3 wird weiterhin über `audio` auf Artikel- oder Tabebene eingebunden.
 
 ### Mehrere Textfassungen als Tabs
 
@@ -179,7 +198,7 @@ tabs:
 
 Beim ersten Tab kann `content` entfallen: Er zeigt dann den normalen Markdown-Text unterhalb des abschließenden `---`. Weitere Tabs enthalten ihren Markdown-Text unter `content: |`; alle Inhaltszeilen müssen wie im Beispiel eingerückt sein. Auch der erste Tab kann einen eigenen `content`-Block haben.
 
-`text_type` steuert die Darstellung (`Songtext` oder `Lyrik`) und übernimmt ohne eigene Angabe den Wert des Artikels. Tabs mit ausdrücklich gesetztem `text_type: "Songtext"` erhalten außerdem einen Direktlink auf den Artikelkarten. Alle Fassungen werden in die Volltextsuche aufgenommen. Ohne `tabs` wird der normale Markdown-Text wie bisher angezeigt. Ein vollständiges Beispiel ist `_texts/poems/tunnelmenschen.md`.
+`text_type` steuert die Darstellung (`Songtext`, `Gedicht` oder `Lyrik`) und übernimmt ohne eigene Angabe die `text_format`-Angabe des Artikels, ersatzweise dessen `text_type`. Tabs mit ausdrücklich gesetztem `text_type: "Songtext"` erhalten außerdem einen Direktlink auf den Artikelkarten. Alle Fassungen werden in die Volltextsuche aufgenommen. Ohne `tabs` wird der normale Markdown-Text wie bisher angezeigt. Ein vollständiges Beispiel ist `_texts/lyrik/tunnelmenschen.md`.
 
 #### Eigene MP3 pro Tab
 
@@ -255,10 +274,11 @@ Bei einer Veröffentlichung der lokal erzeugten Ausgabe wird der Inhalt von `_si
 
 ## Suche, SEO und Medien
 
-- **Suche:** `search-index.json` enthält URLs und bereinigte Textinhalte einschließlich zusätzlicher Songtexte. `story-search.js` lädt den Index erst bei einer Suchanfrage. Bei einem Ladefehler bleiben Metadatentreffer möglich. Suchbegriff, Genre und Tag werden ausschließlich im URL-Fragment nach `#` gespeichert und daraus eingelesen.
+- **Suche:** `search-index.json` enthält URLs und bereinigte Textinhalte einschließlich zusätzlicher Songtexte. `story-search.js` lädt den Index erst bei einer Suchanfrage. Bei einem Ladefehler bleiben Metadatentreffer möglich. Suchbegriff, Textart und Tag werden im URL-Fragment nach `#` gespeichert und daraus eingelesen. Textart und angeklickte Tags filtern die vorhandenen Karten im Browser ohne Seitenwechsel. Ein Tag-Dropdown gibt es nicht. Suchfeld, Textart-Auswahl und „Filter löschen“ stehen am Desktop in einer Zeile mit gleicher Feldhöhe. Die Textart-Auswahl enthält keine Zahlen; die Trefferanzeige lautet beispielsweise „7 Texte gefunden.“ Frühere Genre- und Formlinks werden auf passende Tags übertragen, soweit diese noch vorhanden sind. Entfallene oder unbekannte Tags werden beim Öffnen eines Filterlinks zurückgesetzt.
 - **SEO:** `seo.html` erzeugt Titel, Beschreibungen, Canonical-Links, Open-Graph- und Twitter-Metadaten. `structured-data.html` ergänzt unter anderem Website, Autor, Seite, literarisches Werk und gegebenenfalls Audio als JSON-LD.
 - **Sitemap und Feed:** Eigene Liquid-Vorlagen; der RSS-Feed enthält bis zu 20 Texte, nach Datum absteigend. Die Sitemap berücksichtigt die vorgesehenen Ausschlussfelder und Bildangaben.
 - **Bilder:** Das Artikelbild-Include erwartet bei gesetztem `image_webp_base` WebP-Dateien mit den Endungen `-480.webp`, `-800.webp` und `-1280.webp`. Wichtige Bilder laden priorisiert, weitere verzögert. Die Varianten liegen fertig im Repository; ein automatischer Bildkonverter ist nicht enthalten.
+- **Texte ohne eigenes Bild:** Karten und Empfehlungen verwenden das in `_config.yml` hinterlegte Standardmotiv mit dessen Alternativtext und Abmessungen. Die Artikelansicht zeigt in diesem Fall kein großes Artikelbild.
 - **Hero-Bilder und Bildbänder:** Die Motive liegen unter `assets/images/optimized/hero/` als `hero-large-*.webp` mit 1774 × 887 Pixeln (2:1). Home und „Hinter den Worten“ verwenden aktuell die Herbstvarianten; die Auswahl steht in `magazine.css`. Die beiden Bildbänder in `ueber-mich.html` verwenden die `stock`-Motive. Ihre sichtbaren Rahmen haben am Desktop 2,4:1 und bis 850 Pixel Bildschirmbreite 2,3:1. Ab 600 Pixel sichtbarer Fensterhöhe füllen die drei Einstiegsheros mindestens die verbleibende Höhe unter der Navigation (`100dvh` abzüglich der von `page-hero.js` gemessenen Headerhöhe). Längerer Text darf den Bereich vergrößern; in flacheren Fenstern richtet sich die Höhe nach dem Inhalt, mit kleineren Innenabständen. Parallax nutzt den vorhandenen vertikalen Beschnitt. Zusätzlich erhalten die Desktop-Heros bis zu 2,5 % ihrer Höhe je Bildkante als Reserve (jeweils höchstens 20 Pixel), sodass der zusätzliche Zoom höchstens 5 % beträgt. Mobil sowie für Bildbänder und Artikelbilder bleibt es beim natürlichen Bildüberstand. Der Kontrastverlauf über den Hero-Fotos bewegt sich nicht mit.
 - **Stabiler Bildaufbau:** Das Seitenverhältnis der Hero-Dateien steht als `--hero-image-ratio: 2` im CSS und muss bei einem Formatwechsel mitgeändert werden. So benötigt Parallax keinen zusätzlichen Bildladevorgang zur Größenbestimmung. Bereits sichtbare Bilder behalten beim Aktivieren ihren ursprünglichen Ausschnitt; ihre Bewegung beginnt relativ zur Anfangsposition. Die Headerhöhe wird vor dem Hero-Aufbau auf dem Dokumentwurzelelement gesetzt.
 - **Audio:** MP3-Dateien werden lokal über HTML-Audio ausgeliefert. Karten laden Audio mit `preload="none"`; der Songdialog wird durch ein separates Skript ergänzt.
@@ -284,7 +304,7 @@ E-Mail- und WhatsApp-Teilen verwenden Links; weitere Apps werden über die nativ
 | Artikelansicht ändern | `_layouts/story.html` und zugehörige Includes |
 | Teilen-Menü ändern | `_includes/story-share.html`, `assets/js/stories.js`, CSS |
 | Kartenaktionen ändern | `_includes/story-card-actions.html`, gegebenenfalls `story-card-audio.js` |
-| Suche oder Filter ändern | `stories.html`, `search-index.json`, `story-search.js` |
+| Suche oder Filter ändern | `stories.html`, `texte/`, `_includes/text-overview.html`, `search-index.json`, `story-search.js` |
 | Gestaltung ändern | `assets/css/magazine.css`, gegebenenfalls `no-script.css` |
 | Kontakt-/Anbieterdaten oder Datenschutzhinweise ändern | `_data/legal.yml` und betroffene Rechtstexte |
 | Autorendaten ändern | `_data/author.yml`, `ueber-mich.html` |

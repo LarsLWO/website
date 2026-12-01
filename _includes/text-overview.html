@@ -1,0 +1,88 @@
+{% assign overview_category = nil %}
+{% if page.text_category %}{% assign overview_category = site.data.text_categories.categories | where: 'id', page.text_category | first %}{% endif %}
+{% assign overview_texts = site.texts | where_exp: 'text', 'text.published != false' | sort: 'date' | reverse %}
+{% if overview_category %}{% assign overview_texts = overview_texts | where: 'text_category', overview_category.id %}{% endif %}
+
+<section class="page-hero stories-hero">
+  <div class="wrap hero">
+    <p class="eyebrow">{{ site.data.text_categories.overview.title | escape }}</p>
+    {% if overview_category %}
+    <h1>{{ overview_category.title | escape }}</h1>
+    <p class="intro">{{ overview_category.description | escape }}</p>
+    {% else %}
+    <h1>Kleine Geschichten.<br><em>Andere Welten.</em></h1>
+    <p class="intro">{{ page.description | escape }}</p>
+    {% endif %}
+  </div>
+  {% include hero-scroll.html target='geschichten' label='Weiter zur Textübersicht' %}
+</section>
+<div class="stories-intro" id="geschichten">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <noscript>
+      <link rel="stylesheet" href="{{ '/assets/css/no-script.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+      <p>Alle Texte dieser Übersicht findest du unten. Aktiviere JavaScript, um Suche und Filter zu nutzen.</p>
+      <nav class="text-category-fallback" aria-label="Textrubriken">
+        <a href="{{ site.data.text_categories.overview.url | relative_url }}"{% unless overview_category %} aria-current="page"{% endunless %}><span class="link-label">Alle Texte</span></a>
+        {% for category in site.data.text_categories.categories %}
+        <a href="{{ category.url | relative_url }}"{% if overview_category.id == category.id %} aria-current="page"{% endif %}><span class="link-label">{{ category.title | escape }}</span></a>
+        {% endfor %}
+      </nav>
+    </noscript>
+    <div class="story-filter-panel">
+      <div class="story-filters{% if overview_category %} story-filters-scoped{% endif %}" role="group" aria-label="Texte filtern" hidden>
+        <div class="filter-field filter-field-search">
+          <label for="search">Suche</label>
+          <input type="search" id="search" placeholder="{% if overview_category %}Diese Rubrik{% else %}Alle Texte{% endif %} durchsuchen …" aria-describedby="search-status">
+        </div>
+        {% unless overview_category %}
+        <div class="filter-field">
+          <label for="category">Textart</label>
+          <select id="category">
+            <option value="" data-label="Alle Textarten">Alle Textarten</option>
+            {% for category in site.data.text_categories.categories %}
+            <option value="{{ category.id | escape }}" data-label="{{ category.title | escape }}">{{ category.title | escape }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endunless %}
+        <button type="button" id="reset">Filter löschen</button>
+      </div>
+      <p id="search-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+      <div id="active-filters" hidden>
+        <span>Aktive Filter:</span>
+        <button type="button" id="active-tag" aria-label="Tag-Filter entfernen"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="stories-stage">
+  <div class="wrap">
+    <div id="stories" class="story-grid" data-search-index="{{ '/search-index.json' | relative_url }}">
+      {% for story in overview_texts %}
+      <article class="story-card"
+        data-url="{{ story.url | relative_url }}"
+        data-category="{{ story.text_category | escape }}"
+        data-text-type="{{ story.text_type | escape }}"
+        data-tags="{{ story.tags | join: ',' | escape }}"
+        data-title="{{ story.title | escape }}"
+        data-description="{{ story.description | escape }}">
+        <h2{% if story.title_lang %} lang="{{ story.title_lang | escape }}"{% endif %}><a href="{{ story.url | relative_url }}">{{ story.title | escape }}</a></h2>
+        <div class="meta">{% include story-classification.html story=story %}</div>
+        {% include story-card-dates.html story=story %}
+        <div class="story-visual">
+          <a class="image-link" href="{{ story.url | relative_url }}" aria-label="{{ story.title | escape }} lesen">{% include responsive-image.html story=story priority=forloop.first sizes='(max-width: 700px) 100vw, (max-width: 1260px) calc((100vw - 122px) / 2), 569px' %}</a>
+          {% include story-card-actions.html story=story %}
+        </div>
+        <p>{% include story-description.html story=story %}</p>
+        <p class="search-excerpt" hidden></p>
+        <div class="story-tags" hidden>
+          {% for tag in story.tags %}<button type="button" class="tag" data-filter-tag="{{ tag | escape }}">#{{ tag | escape }}</button>{% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p id="empty" hidden>Keine passenden Texte gefunden.</p>
+  </div>
+</div>
+<script src="{{ '/assets/js/story-search.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

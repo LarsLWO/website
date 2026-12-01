@@ -1,19 +1,19 @@
 ---
 layout: story
 title: "Bits of Fluff"
-text_type: "Songtext"
-genre: "Songtext"
+tags:
+  - Humor
+  - Kinder
+  - Familie
+text_type: "Lyrik"
+text_format: "Songtext"
 title_lang: en-GB
 text_lang: en-GB
 audio: /assets/audio/bits-of-fluff-lars-wollny-128.mp3
 audio_duration: "PT3M58S"
 song_idea_credit: "Danke an meine Töchter für die Idee zu diesem Lied!"
 description_link_text: "Fusselsong"
-description_link_url: /texts/songs/jeder-dussel-hat-nen-fussel/
-tags:
-  - Humor
-recommendation_tags:
-  - Humor
+description_link_url: /texte/lyrik/jeder-dussel-hat-nen-fussel/
 description: 'Zwei Jahre nach dem Fusselsong gehen die Fussel auch auf Englisch auf Weltreise. Dabei tauchen sie wieder in Schuhen, Socken und Taschen auf.'
 image: /assets/images/stories/bits-of-fluff-gitarrenkoffer.jpeg
 image_webp_base: /assets/images/optimized/bits-of-fluff-gitarrenkoffer
