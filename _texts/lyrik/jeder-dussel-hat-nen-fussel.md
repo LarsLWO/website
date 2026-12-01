@@ -1,6 +1,10 @@
 ---
 layout: story
+show_on_home: true
 title: "Jeder Dussel hat ’nen Fussel"
+recommended_texts:
+  - /texte/lyrik/bits-of-fluff/
+  - /texte/kurzgeschichten/gesaessbewusstsein/
 tags:
   - Humor
   - Kinder

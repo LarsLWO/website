@@ -1,6 +1,9 @@
 ---
 layout: story
+show_on_home: true
 title: "Tunnelmenschen"
+recommended_texts:
+  - /texte/kurzgeschichten/concordia/
 tags:
   - Gesellschaft
   - Entfremdung

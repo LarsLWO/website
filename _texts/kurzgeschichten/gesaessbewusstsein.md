@@ -1,6 +1,10 @@
 ---
 layout: story
+show_on_home: true
 title: "Gesäßbewusstsein"
+recommended_texts:
+  - /texte/lyrik/bits-of-fluff/
+  - /texte/lyrik/jeder-dussel-hat-nen-fussel/
 tags:
   - Satire
   - Humor

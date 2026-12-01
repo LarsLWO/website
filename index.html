@@ -8,14 +8,20 @@ nav: home
 social_description: "Geschriebenes. Irgendwo müssen die Worte ja hin."
 description: "Was uns verbindet. Was uns zum Lachen bringt. Und was wir lieber nicht wahrhaben wollen. Texte über Menschen und ihre ganz eigenen Abgründe."
 ---
+{% assign home_stories = site.texts | where_exp: 'text', 'text.published != false' | where_exp: 'text', 'text.show_on_home != false' | sort: 'date' | reverse %}
 <section class="page-hero home-hero">
   <div class="wrap hero">
     <p class="eyebrow">Irgendwo müssen die Worte ja hin.</p>
     <h1>Über den Alltag.<br>Und andere <em>Abgründe.</em></h1>
     <p class="intro">{{ page.description | escape }}</p>
   </div>
-  {% include hero-scroll.html target='texte' label='Weiter zu den Texten' %}
+  {% if home_stories.size > 0 %}
+    {% include hero-scroll.html target='texte' label='Weiter zu den Texten' %}
+  {% else %}
+    {% include hero-scroll.html target='ueber' label='Mehr über mich lesen' %}
+  {% endif %}
 </section>
+{% if home_stories.size > 0 %}
 <section class="story-carousel" id="texte" aria-label="Texte">
   <div class="story-carousel-stage">
     <div class="story-carousel-controls" hidden>
@@ -27,7 +33,6 @@ description: "Was uns verbindet. Was uns zum Lachen bringt. Und was wir lieber n
       </button>
     </div>
     <div class="story-grid" id="home-story-grid">
-      {% assign home_stories = site.texts | sort: "date" | reverse %}
       {% for story in home_stories %}
         {% include story-card.html story=story priority=forloop.first %}
       {% endfor %}
@@ -36,6 +41,7 @@ description: "Was uns verbindet. Was uns zum Lachen bringt. Und was wir lieber n
   <p class="visually-hidden" role="status"></p>
 </section>
 <script src="{{ '/assets/js/story-carousel.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endif %}
 <section class="about-teaser" aria-labelledby="ueber">
   <div><h2 id="ueber">Alles beginnt mit einer Beobachtung.</h2></div>
   <div class="background-copy">

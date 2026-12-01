@@ -1,6 +1,10 @@
 ---
 layout: story
+show_on_home: true
 title: "Bits of Fluff"
+recommended_texts:
+  - /texte/lyrik/jeder-dussel-hat-nen-fussel/
+  - /texte/kurzgeschichten/gesaessbewusstsein/
 tags:
   - Humor
   - Kinder

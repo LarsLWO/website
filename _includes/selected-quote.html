@@ -4,6 +4,7 @@
   {% for quote in site.data.literary_quotes %}
     {% capture quote_markup %}
     <figure class="literary-quote" data-quote-display>
+      <span class="literary-quote-mark" aria-hidden="true">“</span>
       <blockquote cite="{{ quote.url | relative_url | escape }}">
         <p>{{ quote.text | escape | newline_to_br }}</p>
       </blockquote>

@@ -1,6 +1,9 @@
 ---
 layout: story
+show_on_home: true
 title: "Concordia"
+recommended_texts:
+  - /texte/lyrik/tunnelmenschen/
 tags:
   - Dystopie
   - Gesellschaft

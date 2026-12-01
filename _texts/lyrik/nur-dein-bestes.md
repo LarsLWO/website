@@ -1,6 +1,11 @@
 ---
 layout: story
+show_on_home: true
 title: "Nur Dein Bestes"
+recommended_texts: []
+fallback_texts:
+  - /texte/kurzgeschichten/schneewartezeit/
+  - /texte/kurzgeschichten/gesaessbewusstsein/
 tags:
   - Gesellschaft
   - Familie

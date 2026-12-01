@@ -230,12 +230,16 @@
   .image-band-caption { font: 8pt/1.3 Arial, sans-serif; color: var(--muted); }
 }
 
-/* A single editorial excerpt, with its source below. */
-.literary-quote{margin:0}
+/* A single excerpt in the body type size, with a quiet decorative quotation mark. */
+.literary-quote{position:relative;isolation:isolate;margin:0;padding-left:clamp(18px,3vw,28px);border-left:2px solid #aeb1aa;color:var(--muted);--accent:var(--muted);--link-underline-base-color:currentColor}
+.literary-quote-mark{position:absolute;inset:0 0 0 auto;z-index:-1;width:1em;overflow:hidden;font:clamp(180px,26vw,260px)/1 Georgia,serif;text-align:center;opacity:.08;pointer-events:none;user-select:none}
 .literary-quote blockquote{margin:0 0 16px}
-.literary-quote blockquote p{margin:0;font-size:1.2em;font-style:italic;line-height:1.65;overflow-wrap:anywhere}
+.literary-quote blockquote p{margin:0;font:inherit;font-style:italic;overflow-wrap:anywhere}
 .literary-quote cite{font-style:normal}
-.literary-quote a{color:var(--accent)}
+.literary-quote a{color:inherit}
+.literary-quote a:is(:hover,:focus-visible){color:var(--ink)}
+@media print{.literary-quote-mark{display:none}.literary-quote{border-color:var(--muted)}}
+@media screen and (forced-colors:active){.literary-quote-mark{display:none}.literary-quote{border-color:currentColor}}
 
 /* Build-generated links for each writing theme. */
 .related-texts{display:block;margin:18px 0 0;font:18px/1.6 Arial,sans-serif}

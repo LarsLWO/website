@@ -1,51 +1,33 @@
-{%- assign recommendation_count = 0 -%}
-{%- for text in site.texts -%}
-  {%- if text.url != page.url and text.published != false -%}
-    {%- assign shared_tags = 0 -%}
-    {%- for tag in page.tags -%}
-      {%- if text.tags contains tag -%}
-        {%- assign shared_tags = shared_tags | plus: 1 -%}
+{%- assign recommendation_urls = page.recommended_texts | uniq -%}
+{%- capture recommendation_cards -%}
+  {%- for recommendation_url in recommendation_urls -%}
+    {%- assign recommendation_text = site.texts | where: 'url', recommendation_url | first -%}
+    {%- if recommendation_text and recommendation_text.url != page.url and recommendation_text.published != false -%}
+      {%- include story-recommendation-card.html story=recommendation_text -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign recommendation_cards = recommendation_cards | strip -%}
+{%- assign recommendation_title = 'Das könnte dir auch gefallen.' -%}
+{%- if recommendation_cards == empty -%}
+  {%- assign fallback_urls = page.fallback_texts | uniq -%}
+  {%- capture recommendation_cards -%}
+    {%- for fallback_url in fallback_urls -%}
+      {%- assign recommendation_text = site.texts | where: 'url', fallback_url | first -%}
+      {%- if recommendation_text and recommendation_text.url != page.url and recommendation_text.published != false -%}
+        {%- include story-recommendation-card.html story=recommendation_text -%}
       {%- endif -%}
     {%- endfor -%}
-    {%- if shared_tags > 0 -%}
-      {%- assign recommendation_count = recommendation_count | plus: 1 -%}
-    {%- endif -%}
-  {%- endif -%}
-{%- endfor -%}
-
-{% if recommendation_count > 0 or page.fallback_texts %}
-  {% if recommendation_count > 0 %}
-    {% assign recommendation_title = 'Das könnte dir auch gefallen.' %}
-    {% assign recommendation_items = site.texts | sort: 'date' | reverse %}
-  {% else %}
-    {% assign recommendation_title = 'Lust auf was ganz anderes?' %}
-  {% endif %}
+  {%- endcapture -%}
+  {%- assign recommendation_cards = recommendation_cards | strip -%}
+  {%- assign recommendation_title = 'Lust auf was ganz anderes?' -%}
+{%- endif -%}
+{% if recommendation_cards != empty %}
   <section class="story-recommendations" aria-labelledby="story-recommendations-title">
     <div class="story-recommendations-inner">
       <h2 id="story-recommendations-title">{{ recommendation_title }}</h2>
       <div class="story-recommendations-grid">
-        {% if recommendation_count > 0 %}
-          {% for text in recommendation_items %}
-            {% if text.url != page.url and text.published != false %}
-              {% assign shared_tags = 0 %}
-              {% for tag in page.tags %}
-                {% if text.tags contains tag %}
-                  {% assign shared_tags = shared_tags | plus: 1 %}
-                {% endif %}
-              {% endfor %}
-              {% if shared_tags > 0 %}
-                {% include story-recommendation-card.html story=text %}
-              {% endif %}
-            {% endif %}
-          {% endfor %}
-        {% else %}
-          {% for fallback_url in page.fallback_texts %}
-            {% assign fallback_text = site.texts | where: 'url', fallback_url | first %}
-            {% if fallback_text and fallback_text.published != false %}
-              {% include story-recommendation-card.html story=fallback_text %}
-            {% endif %}
-          {% endfor %}
-        {% endif %}
+        {{ recommendation_cards }}
       </div>
     </div>
   </section>
