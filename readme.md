@@ -225,7 +225,7 @@ image_webp_base: /assets/images/optimized/beispiel
 | --- | --- |
 | `recommended_texts` | Manuelle Liste von Text-URLs für „Das könnte dir auch gefallen.“, in der gewünschten Reihenfolge. |
 | `fallback_texts` | Manuelle Liste bewusst anderer Texte für „Lust auf was ganz anderes?“, wenn keine gültigen `recommended_texts` vorhanden sind. Details unter [Empfehlungen manuell festlegen](#empfehlungen-manuell-festlegen). |
-| `seo_title` | Optionaler vollständiger Titel für Browser und Suchmaschinen. Ohne Angabe gilt `title` gefolgt von ` | Lars Wollny`. Beeinflusst nicht den sichtbaren Werktitel und nicht automatisch den Social-Titel. |
+| `seo_title` | Optionaler vollständiger Titel für Browser und Suchmaschinen. Ohne Angabe gilt `title` gefolgt von ` \| Lars Wollny`. Beeinflusst nicht den sichtbaren Werktitel und nicht automatisch den Social-Titel. |
 | `seo_description` | Eigene Beschreibung für Suchmaschinen. Ohne Angabe wird `description` verwendet. Der sichtbare Teaser wird dadurch nicht geändert. |
 | `social_title` | Eigener Titel für Open Graph und Twitter-/X-Metadaten. Ohne Angabe gilt wie beim Standard-SEO-Titel `title` gefolgt vom Seitennamen. |
 | `social_description` | Eigene Beschreibung für Social-Metadaten. Ohne Angabe wird `description` verwendet. |
@@ -321,6 +321,18 @@ Die Website wählt automatisch zwischen den beiden Listen, ermittelt aber selbst
 
 ### Mehrere Textfassungen als Tabs
 
+Die folgenden Felder stehen innerhalb eines einzelnen Eintrags der Liste `tabs`:
+
+| Feld im Tab | Bedeutung und Verhalten |
+| --- | --- |
+| `title` | Sichtbare Beschriftung der Fassung; für jeden Tab angeben. |
+| `id` | Stabile, eindeutige Kennung wie `songtext`, ohne `#`. Daraus entstehen Direktlinks wie `#songtext`. Ohne Angabe wird sie aus `title` abgeleitet. |
+| `content` | Markdown-Inhalt dieser Fassung als eingerückter Block mit `content: |`. Beim ersten Tab darf das Feld fehlen; dann wird der normale Textkörper der Datei verwendet. Weitere Tabs benötigen eigenen Inhalt. |
+| `text_type` | Darstellung nur dieser Fassung, zum Beispiel `Songtext` oder `Gedicht`. Ohne Angabe gilt `text_format` des Artikels, ersatzweise dessen `text_type`. Ändert weder Rubrik noch URL des Werks. |
+| `audio` | Eigene MP3 dieser Fassung. Beim ersten Tab wird ohne Angabe gegebenenfalls `audio` des Artikels übernommen; spätere Tabs übernehmen diese MP3 nicht. |
+| `audio_duration` | ISO-8601-Dauer der MP3 dieser Fassung für die strukturierten Daten, zum Beispiel `"PT3M39S"`. |
+| `song_idea_credit` | Zusätzlicher Entstehungshinweis zu dieser Fassung; ohne eigene Angabe wird der Hinweis des Artikels verwendet. |
+
 Mit `tabs` im YAML-Front-Matter entstehen die Tabs automatisch in der angegebenen Reihenfolge, ohne feste Obergrenze:
 
 ```yaml
@@ -414,7 +426,7 @@ jekyll doctor
 
 Die Vorschau ist standardmäßig unter `http://127.0.0.1:4000` erreichbar. Nach Änderungen an `_config.yml` den Vorschauprozess neu starten. Die Liquid-Quelldateien sollten nicht direkt über `file://` oder einen einfachen Dateiserver geöffnet werden; dafür zuerst Jekyll ausführen.
 
-Die Befehle beschreiben den vorgesehenen Jekyll-Ablauf. Beim Erstellen dieser Dokumentation war Jekyll lokal nicht installiert; ein vollständiger Build wurde daher nicht ausgeführt. Für reproduzierbare Builds wäre als nächster Schritt die tatsächlich genutzte Umgebung über Ruby-Version, `Gemfile` und `Gemfile.lock` festzuhalten.
+Für reproduzierbare Builds sollte die tatsächlich genutzte Umgebung über Ruby-Version, `Gemfile` und `Gemfile.lock` festgehalten werden. Änderungen am Textkopf mit `jekyll build --strict_front_matter` prüfen, damit fehlerhaftes YAML den Build mit einer Fehlermeldung abbricht.
 
 ## Hosting und Veröffentlichung
 
@@ -450,6 +462,7 @@ E-Mail- und WhatsApp-Teilen verwenden Links; weitere Apps werden über die nativ
 | Änderung | Zuständige Dateien |
 | --- | --- |
 | Neuen Text veröffentlichen | `_texts/`, zugehörige Bilder und gegebenenfalls Audio |
+| Text auf der Startseite anzeigen oder ausblenden | `show_on_home` im Kopf der jeweiligen Markdown-Datei; `true` zeigt die Karte, `false` blendet sie auf der Startseite aus |
 | Zitat hinzufügen, ändern oder entfernen | `_data/literary_quotes.yml`; Anleitung unter „Zitate für ‚Herausgegriffen.‘ pflegen“ |
 | Navigation oder Footer ändern | `_layouts/magazine.html` |
 | Artikelansicht ändern | `_layouts/story.html` und zugehörige Includes |
