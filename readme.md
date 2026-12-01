@@ -169,7 +169,7 @@ Für jeden Text `layout`, `title`, `date` und `description` pflegen. Die übrige
 | `title` | Sichtbarer Werktitel; wird auch für Karten, Verlinkungen und als Grundlage der Metadaten verwendet. |
 | `date` | Veröffentlichungsdatum, zum Beispiel `"2026-12-01"`. Steuert die Reihenfolge auf Übersichten und Startseite sowie Datumsangaben und Feed. Sichtbar wird derzeit Monat und Jahr ausgegeben. |
 | `description` | Klartext für den Teaser, standardmäßig auch die Einleitung der Textseite sowie Such- und Social-Metadaten. Keine Markdown-Formatierung. |
-| `published` | Ohne Angabe oder mit `true` veröffentlicht Jekyll den Text im normalen Build. `false` kennzeichnet einen Entwurf, der im normalen Build nicht ausgegeben wird. |
+| `published` | Ohne Angabe oder mit `true` veröffentlicht Jekyll den Text im normalen Build. `false` blendet das Werk vollständig aus: keine Detailseite, keine Teaserkarten und keine Einträge in Suche, Feed, Sitemap, Empfehlungen oder der Zitat-Auswahl. Anleitung unter [Einen Text vollständig ausblenden](#einen-text-vollständig-ausblenden). |
 | `show_on_home` | `true`: Karte auf der Startseite anzeigen. `false`: nur aus dem Startseitenkarussell ausblenden. Ohne Angabe gilt ebenfalls „anzeigen“. Details siehe unten. |
 | `tags` | Höchstens drei aussagekräftige Schlagwörter als Liste. Werden angezeigt und für Suche, Tagfilter, thematische Verweise auf „Hinter den Worten“ und strukturierte Metadaten verwendet. Sie bestimmen keine Empfehlungen. |
 
@@ -253,6 +253,22 @@ Der Text bleibt auf seiner eigenen Seite, in der Gesamt- und Textartübersicht, 
 
 `show_on_home: false` ist also nur die Startseitenauswahl. Für einen Entwurf `published: false` verwenden. `noindex: true` steuert dagegen die Indexierungsanweisung für eine weiterhin veröffentlichte Seite; `sitemap: false` allein nur ihre Aufnahme in die Sitemap.
 
+### Einen Text vollständig ausblenden
+
+Im YAML-Kopf der Markdown-Datei setzen:
+
+```yaml
+published: false
+```
+
+Beim normalen Jekyll-Build wird die Detailseite nicht ausgegeben. Der Text entfällt außerdem aus Startseite, Textübersichten, Suche, Feed, Sitemap, thematischen Verweisen, Empfehlungen und „Herausgegriffen.“. Die Markdown-Datei bleibt im Projekt erhalten. Ein eventuell vorhandenes `show_on_home: true` hebt `published: false` nicht auf.
+
+Empfehlungslisten und Zitat-Einträge dürfen gespeichert bleiben; die Ausgabe überspringt unveröffentlichte Ziele automatisch. Mit `published: true` wird der Text beim nächsten Build wieder berücksichtigt.
+
+Auf der öffentlichen Website wirkt die Änderung erst nach einem neuen Build und dessen Veröffentlichung. Die alte HTML-Ausgabe muss dabei ersetzt werden; gegebenenfalls müssen zwischengespeicherte Versionen erneuert werden. Die frühere Detailadresse liefert anschließend 404. Zugehörige Bild- und Audiodateien unter `assets/` werden durch dieses Feld nicht entfernt oder gesperrt.
+
+Für die Prüfung einen normalen Build ohne `--unpublished` verwenden. Dieser Jekyll-Schalter ist ausdrücklich für eine Vorschau einschließlich unveröffentlichter Texte gedacht und darf für diesen Ausblendungsfall nicht im Veröffentlichungsprozess aktiviert sein.
+
 `tags` sind die einzige Verschlagwortung. Sie dienen der sichtbaren Kennzeichnung, der Suche und dem Tagfilter. Empfehlungen werden unabhängig davon manuell über `recommended_texts` und ersatzweise `fallback_texts` festgelegt. Es gibt keine getrennten Genre- oder Empfehlungstags. Beim Umbenennen oder Verschieben einer Quelldatei mögliche URL-Änderungen und bestehende Verweise beachten.
 
 Neue Kurzgeschichten liegen in `_texts/kurzgeschichten/`, neue Gedichte und Songtexte in `_texts/lyrik/`. Der Quellordner bestimmt die Textart und den URL-Pfad. Für die Tags gilt: maximal drei pro Text, wiederverwendbare inhaltliche Begriffe bevorzugen und prägende Einzelzuordnungen zulassen. Beispiel für „Tunnelmenschen“:
@@ -294,7 +310,7 @@ Die Bindestriche vor `text` beginnen jeweils einen neuen Eintrag; `title` und `u
 
 Nach dem Speichern übernimmt die laufende Jekyll-Vorschau die Änderung beim Neuaufbau; für die öffentliche Website sind ein neuer Build und die Veröffentlichung erforderlich. Zum Prüfen `/ueber-mich/#herausgegriffen` öffnen. Bei einem neuen oder geänderten `url`-Eintrag zusätzlich den Link zur Quelle prüfen. Änderungen an Include oder JavaScript sind für neue Zitate nicht erforderlich.
 
-`_includes/selected-quote.html` erzeugt die Darstellung und die verfügbaren Zitatvorlagen. `assets/js/selected-quote.js` wählt bei jedem Laden zufällig einen Eintrag aus. Jeder Eintrag hat dieselbe Auswahlwahrscheinlichkeit; Werke mit mehreren Zitaten sind dadurch insgesamt häufiger vertreten. Es gibt keine feste Rotation, Wiederholungen sind möglich. Ohne JavaScript erscheint der erste Eintrag der Datei.
+`_includes/selected-quote.html` erzeugt die Darstellung und die verfügbaren Zitatvorlagen. Berücksichtigt werden nur Einträge, deren `url` zu einem vorhandenen, veröffentlichten Text gehört; Zitate von Texten mit `published: false` oder mit einer unbekannten Quelladresse entfallen automatisch. Bleibt kein gültiges Zitat übrig, wird der gesamte Bereich ausgeblendet. `assets/js/selected-quote.js` wählt bei jedem Laden zufällig einen gültigen Eintrag aus. Jeder gültige Eintrag hat dieselbe Auswahlwahrscheinlichkeit; Werke mit mehreren Zitaten sind dadurch insgesamt häufiger vertreten. Es gibt keine feste Rotation, Wiederholungen sind möglich. Ohne JavaScript erscheint der erste gültige Eintrag in Dateireihenfolge.
 
 ### Empfehlungen manuell festlegen
 
@@ -463,6 +479,7 @@ E-Mail- und WhatsApp-Teilen verwenden Links; weitere Apps werden über die nativ
 | --- | --- |
 | Neuen Text veröffentlichen | `_texts/`, zugehörige Bilder und gegebenenfalls Audio |
 | Text auf der Startseite anzeigen oder ausblenden | `show_on_home` im Kopf der jeweiligen Markdown-Datei; `true` zeigt die Karte, `false` blendet sie auf der Startseite aus |
+| Text einschließlich Detailseite vollständig ausblenden | `published: false` im Markdown-Kopf; anschließend normal neu bauen und veröffentlichen |
 | Zitat hinzufügen, ändern oder entfernen | `_data/literary_quotes.yml`; Anleitung unter „Zitate für ‚Herausgegriffen.‘ pflegen“ |
 | Navigation oder Footer ändern | `_layouts/magazine.html` |
 | Artikelansicht ändern | `_layouts/story.html` und zugehörige Includes |

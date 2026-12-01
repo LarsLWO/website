@@ -1,7 +1,9 @@
-{% if site.data.literary_quotes.size > 0 %}
+{% assign published_quote_urls = site.texts | where_exp: 'text', 'text.published != false' | map: 'url' %}
+{% assign selected_quote_options = site.data.literary_quotes | where_exp: 'quote', 'published_quote_urls contains quote.url' %}
+{% if selected_quote_options.size > 0 %}
 <section class="about-section" aria-labelledby="herausgegriffen" data-selected-quote>
   <h2 id="herausgegriffen">Herausgegriffen.</h2>
-  {% for quote in site.data.literary_quotes %}
+  {% for quote in selected_quote_options %}
     {% capture quote_markup %}
     <figure class="literary-quote" data-quote-display>
       <span class="literary-quote-mark" aria-hidden="true">“</span>
