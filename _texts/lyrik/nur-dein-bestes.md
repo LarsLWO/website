@@ -19,14 +19,14 @@ image_alt: "Eine Frau legt einem Kind am Klavier die Hand auf die Schulter. Der 
 date: "2026-12-01"
 ---
 
-Ich brachte eine eins nach haus
-du nahmst mich fest in deinen arm
-im riesenrad ging’s hoch hinaus
-ich weiß noch, deine hand war warm
+Ich lief mit meiner eins nach haus
+du hast den andern zugelacht
+ich füllte fast die küche aus
+so groß hat mich dein stolz gemacht
 
-Du hieltest manche freunde fern
+Leider hieltst du manche freunde fern
 ihr umgang sei nicht gut für mich
-ich war bei ihnen einfach gern
+ich war bei ihnen eigentlich gern
 doch ihr haus war wohl zu klein für dich
 
 Du hast so viel für mich getan.
@@ -47,10 +47,10 @@ Musstest du dir als kind dein lob verdienen?
 und hast du dir damals vorgenommen,
 mir diesen druck einmal zu nehmen?
 
-Heut lobt man mich für meinen fleiß
-ich bleibe, wenn die andern gehn
-und selbst wenn ich nicht weiterweiß
-lass ich mir lieber nichts ansehn
+Heut lobt man mich für meinen fleiß  
+die andern ziehn die jacken an  
+ich bleibe, weil ich immer weiß  
+was ich für morgen schon tun kann
 
 Ich kann nicht einmal müßig sein
 ohne mich dabei schlecht zu fühlen
