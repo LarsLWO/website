@@ -27,6 +27,18 @@ image_alt: "Eine gebrauchte Westerngitarre liegt in einem offenen braunen Gitarr
 date: "2026-11-08"
 ---
 
+[Chorus]
+Everybody’s got some fluff,
+all around the world—sure enough!
+In your shoes and pockets, hey,
+in your socks and on washing day—
+one, two bits of fluff—
+one, two bits of fluff—
+they’re with us every day!
+One, two bits of fluff—
+one, two bits of fluff—
+they’re with us every day!
+
 [Verse 1]
 In Africa there walks a gnu,
 a lion strolls, enjoys the view.
